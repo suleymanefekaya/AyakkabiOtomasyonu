@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AyakkabiOtomasyonu.BLL/AyakkabiOtomasyonu.BLL.csproj" />
+  <Project Path="AyakkabiOtomasyonu.DAL/AyakkabiOtomasyonu.DAL.csproj" />
+  <Project Path="AyakkabiOtomasyonu.Entities/AyakkabiOtomasyonu.Entities.csproj" />
+  <Project Path="AyakkabiOtomasyonu/AyakkabiOtomasyonu.csproj" />
+</Solution>
