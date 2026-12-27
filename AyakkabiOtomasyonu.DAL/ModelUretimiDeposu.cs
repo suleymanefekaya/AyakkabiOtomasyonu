@@ -2,18 +2,23 @@ using AyakkabiOtomasyonu.Entities;
 
 namespace AyakkabiOtomasyonu.DAL
 {
-    public class ModelUretimiDeposu
+    public class ModelUretimiDeposu : IModelUretimiDeposu
     {
-        private List<ModelUretimi> _uretimler = new List<ModelUretimi>();
+        private readonly List<ModelUretimi> _uretimler = new List<ModelUretimi>();
 
         public void Ekle(ModelUretimi uretim)
         {
             _uretimler.Add(uretim);
         }
 
-        public List<ModelUretimi> Listele()
+        public void Sil(ModelUretimi uretim)
         {
-            return _uretimler;
+            _uretimler.Remove(uretim);
+        }
+
+        public ModelUretimi[] Listele()
+        {
+            return _uretimler.ToArray();
         }
     }
 }

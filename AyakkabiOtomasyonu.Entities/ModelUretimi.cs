@@ -2,9 +2,9 @@ namespace AyakkabiOtomasyonu.Entities
 {
     public class ModelUretimi
     {
-        public string ModelAdi { get; }
-        public string AsortiAdi { get; }
-        public int SayaMalzemesiCift { get; }
+        public string ModelAdi { get; private set; }
+        public Asorti Asorti { get; private set; }
+        public int SayaMalzemesiCift { get; private set; }
 
         public int BantBasinaVerilenCift { get; private set; }
         public int BandaGonderilenCift { get; private set; }
@@ -14,10 +14,7 @@ namespace AyakkabiOtomasyonu.Entities
         {
             get
             {
-                if (AsortiAdi == "Garson")
-                    return $"{ModelAdi} 2";
-
-                return ModelAdi;
+                return Asorti.TamAdOlustur(ModelAdi);
             }
         }
 
@@ -61,20 +58,20 @@ namespace AyakkabiOtomasyonu.Entities
             }
         }
 
-        public ModelUretimi(string modelAdi, string asortiAdi, int sayaMalzemesiCift)
+        public bool UretimBasladi
         {
-            if (string.IsNullOrWhiteSpace(modelAdi)
-                || string.IsNullOrWhiteSpace(asortiAdi))
+            get
             {
-                throw new ArgumentException(
-                    "Model adı ve asorti zorunludur.");
+                return BantBasinaVerilenCift > 0;
             }
+        }
 
-            if (asortiAdi.Trim() != "Garson"
-                && asortiAdi.Trim() != "Merdane")
+        public ModelUretimi(string modelAdi, Asorti asorti, int sayaMalzemesiCift)
+        {
+            if (string.IsNullOrWhiteSpace(modelAdi))
             {
                 throw new ArgumentException(
-                    "Asorti Garson veya Merdane olmalıdır.");
+                    "Model adı zorunludur.");
             }
 
             if (sayaMalzemesiCift <= 0)
@@ -84,11 +81,28 @@ namespace AyakkabiOtomasyonu.Entities
             }
 
             ModelAdi = modelAdi.Trim();
-            AsortiAdi = asortiAdi.Trim();
+            Asorti = asorti;
             SayaMalzemesiCift = sayaMalzemesiCift;
             BantBasinaVerilenCift = 0;
             BandaGonderilenCift = 0;
             KoliyeGirenCift = 0;
+        }
+
+        public bool Duzelt(string modelAdi, Asorti asorti, int sayaMalzemesiCift)
+        {
+            if (string.IsNullOrWhiteSpace(modelAdi) || sayaMalzemesiCift <= 0)
+                return false;
+
+            if (sayaMalzemesiCift < BantBasinaVerilenCift)
+                return false;
+
+            if (UretimBasladi && (modelAdi.Trim() != ModelAdi || asorti.Ad != Asorti.Ad))
+                return false;
+
+            ModelAdi = modelAdi.Trim();
+            Asorti = asorti;
+            SayaMalzemesiCift = sayaMalzemesiCift;
+            return true;
         }
 
         public bool BantBasinaVer(int cift)
@@ -120,26 +134,11 @@ namespace AyakkabiOtomasyonu.Entities
             if (koliSayisi <= 0)
                 return false;
 
-            int cift = koliSayisi * KoliBasinaCift;
-
-            if (cift > BanttakiCift)
+            if (koliSayisi > BanttakiCift / KoliBasinaCift)
                 return false;
 
-            KoliyeGirenCift = KoliyeGirenCift + cift;
+            KoliyeGirenCift = KoliyeGirenCift + koliSayisi * KoliBasinaCift;
             return true;
-        }
-
-        public string AsortiDagilimi()
-        {
-            if (AsortiAdi == "Garson")
-                return "36-1 37-2 38-2 39-2 40-1";
-
-            return "40-1 41-2 42-2 43-2 44-1";
-        }
-
-        public string Aciklama()
-        {
-            return $"{TamAd} | {AsortiAdi} | Saya malzemesi: {SayaMalzemesiCift} | Bekleyen saya: {BekleyenSaya} | Bant başında: {BantBasindaBekleyenCift} | Bantta: {BanttakiCift} | Kapatılan: {KapatilanKoli} koli ({KoliyeGirenCift} çift)";
         }
     }
 }

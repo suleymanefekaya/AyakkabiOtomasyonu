@@ -1,27 +1,91 @@
-using AyakkabiOtomasyonu.DAL;
+﻿using AyakkabiOtomasyonu.DAL;
 using AyakkabiOtomasyonu.Entities;
 
 namespace AyakkabiOtomasyonu.BLL
 {
     public class ModelUretimiServisi
     {
-        private ModelUretimiDeposu _depo = new ModelUretimiDeposu();
+        private readonly IModelUretimiDeposu _depo = new ModelUretimiDeposu();
+        private readonly List<IslemKaydi> _gecmis = new List<IslemKaydi>();
+
+        public ModelUretimi[] Listele()
+        {
+            return _depo.Listele();
+        }
+
+        public IslemKaydi[] GecmisiAl()
+        {
+            return _gecmis.ToArray();
+        }
 
         public bool ModelEkle(ModelUretimi uretim)
         {
-            foreach (ModelUretimi kayitli in _depo.Listele())
-            {
-                if (kayitli.TamAd == uretim.TamAd)
-                    return false;
-            }
+            if (AyniModelVar(uretim.TamAd, uretim))
+                return false;
 
             _depo.Ekle(uretim);
+            _gecmis.Add(new IslemKaydi(uretim.TamAd, "Saya malzemesi girildi", uretim.SayaMalzemesiCift + " çift"));
             return true;
         }
 
-        public List<ModelUretimi> Listele()
+        public bool ModelDuzelt(ModelUretimi uretim, string modelAdi, Asorti asorti, int sayaCift)
         {
-            return _depo.Listele();
+            if (AyniModelVar(asorti.TamAdOlustur(modelAdi.Trim()), uretim))
+                return false;
+
+            if (!uretim.Duzelt(modelAdi, asorti, sayaCift))
+                return false;
+
+            _gecmis.Add(new IslemKaydi(uretim.TamAd, "Kayıt düzeltildi", uretim.SayaMalzemesiCift + " çift"));
+            return true;
+        }
+
+        public bool ModelSil(ModelUretimi uretim)
+        {
+            if (uretim.UretimBasladi)
+                return false;
+
+            _depo.Sil(uretim);
+            _gecmis.Add(new IslemKaydi(uretim.TamAd, "Kayıt silindi", uretim.SayaMalzemesiCift + " çift"));
+            return true;
+        }
+
+        public bool BantBasinaVer(ModelUretimi uretim, int cift)
+        {
+            if (!uretim.BantBasinaVer(cift))
+                return false;
+
+            _gecmis.Add(new IslemKaydi(uretim.TamAd, "Bant başına verildi", cift + " çift"));
+            return true;
+        }
+
+        public bool BandaGonder(ModelUretimi uretim, int cift)
+        {
+            if (!uretim.BandaGonder(cift))
+                return false;
+
+            _gecmis.Add(new IslemKaydi(uretim.TamAd, "Banda gönderildi", cift + " çift"));
+            return true;
+        }
+
+        public bool KoliKapat(ModelUretimi uretim, int koliSayisi)
+        {
+            if (!uretim.KoliKapat(koliSayisi))
+                return false;
+
+            _gecmis.Add(new IslemKaydi(uretim.TamAd, "Koli kapatıldı", koliSayisi + " koli (" + koliSayisi * uretim.KoliBasinaCift + " çift)"));
+            return true;
+        }
+
+        private bool AyniModelVar(string tamAd, ModelUretimi haric)
+        {
+            foreach (ModelUretimi kayitli in _depo.Listele())
+            {
+                if (kayitli != haric && kayitli.TamAd == tamAd)
+                    return true;
+            }
+
+            return false;
         }
     }
 }
