@@ -45,7 +45,24 @@ Her modelin hem Merdane hem Garson üretimi olur. Garson olanların adının son
 
 | Sınıf | Açıklama |
 |---|---|
-| ModelUretimi | Model adı, asorti, saya malzemesi çifti; BantBasinaVer / BandaGonder / KoliKapat; tam ad (Garson ise sonuna "2"), bekleyen saya, bant başında bekleyen çift, banttaki çift, kapatılan koli |
+| ModelUretimi | Model adı, asorti, saya malzemesi çifti; Duzelt / BantBasinaVer / BandaGonder / KoliKapat; tam ad, bekleyen saya, bant başında bekleyen çift, banttaki çift, kapatılan koli |
+| Asorti (soyut) | Asortinin adı; NumaraDagilimi (abstract), TamAdOlustur (virtual) |
+| GarsonAsorti : Asorti | Garson dağılımı; model adının sonuna "2" ekler |
+| MerdaneAsorti : Asorti | Merdane dağılımı; model adını değiştirmez |
+| IslemKaydi | İşlem geçmişinin bir satırı: model, işlem, miktar |
+| IModelUretimiDeposu (arayüz) | Ekle, Sil, Listele |
+| ModelUretimiDeposu : IModelUretimiDeposu | Kayıtları bellekte tutar |
+| ModelUretimiServisi | Formların çağırdığı işlemler; aynı model kontrolü ve işlem geçmişi |
+
+## Formlar
+
+| Form | Kim kullanır? | Ne yapar? |
+|---|---|---|
+| AnaForm | Herkes | Diğer formları açar; üretim durumunu ve işlem geçmişini gösterir |
+| PlanlamaciFormu | Planlamacı | Saya malzemesi kaydı ekler, düzeltir, siler |
+| SayaFormu | Saya tarafı | Bant başına verilen çifti girer |
+| BantBasiFormu | Bant başındaki kişi | Banda gönderilen çifti girer |
+| PaketlemeFormu | Paketlemeci | Kapatılan koliyi girer |
 
 ## İş kuralları
 
@@ -57,3 +74,7 @@ Her modelin hem Merdane hem Garson üretimi olur. Garson olanların adının son
    Örnek: Bantta 56 çift var. 8 koli (64 çift) kapatma girişi reddedilir. 7 koli (56 çift) kabul edilir.
 4. **Asorti yalnızca Garson veya Merdane olabilir.**
 5. **Girilen sayılar sıfırdan büyük olmalı.**
+6. **Aynı model ve asorti ikinci kez kaydedilemez.**
+7. **Üretimi başlayan model silinemez.** Üretim, ilk çift bant başına verilince başlar.
+8. **Üretimi başlayan modelin adı ve asortisi değiştirilemez; saya çifti, bant başına verilen çiftin altına indirilemez.**
+   Örnek: 120 çift bant başına verildi. Saya çiftini 100 yapma girişi reddedilir.

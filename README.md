@@ -25,7 +25,7 @@ Ayrıntılı kapsam ve iş kuralları: [docs/kapsam.md](docs/kapsam.md)
 | Proje | Katman | Sorumluluk |
 |---|---|---|
 | AyakkabiOtomasyonu | UI / WinForms | Girdiyi alır, servisi çağırır, sonucu gösterir |
-| AyakkabiOtomasyonu.Entities | Model | ModelUretimi |
+| AyakkabiOtomasyonu.Entities | Model | ModelUretimi, Asorti (soyut), GarsonAsorti, MerdaneAsorti, IslemKaydi |
 | AyakkabiOtomasyonu.BLL | İş mantığı | Kuralları uygular, veri erişimini çağırır |
 | AyakkabiOtomasyonu.DAL | Veri erişimi | Kayıtları okur ve kaydeder |
 
