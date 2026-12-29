@@ -16,6 +16,22 @@ namespace AyakkabiOtomasyonu.BLL
             return _depo.Listele();
         }
 
+        public ModelUretimi[] Ara(string aranan, string asortiAdi)
+        {
+            string metin = aranan.Trim();
+            List<ModelUretimi> bulunanlar = new List<ModelUretimi>();
+
+            foreach (ModelUretimi uretim in _depo.Listele())
+            {
+                bool asortiUygun = asortiAdi.Length == 0 || uretim.Asorti.Ad == asortiAdi;
+
+                if (asortiUygun && Iceriyor(uretim.TamAd, metin))
+                    bulunanlar.Add(uretim);
+            }
+
+            return bulunanlar.ToArray();
+        }
+
         public IslemKaydi[] GecmisiAl()
         {
             return _gecmis.ToArray();
@@ -89,6 +105,12 @@ namespace AyakkabiOtomasyonu.BLL
             }
 
             return false;
+        }
+
+        private static bool Iceriyor(string yazi, string aranan)
+        {
+            return Turkce.CompareInfo.IndexOf(yazi, aranan, CompareOptions.IgnoreCase) >= 0
+                || yazi.Contains(aranan, StringComparison.OrdinalIgnoreCase);
         }
 
         private static bool AyniYazi(string birinci, string ikinci)

@@ -52,13 +52,13 @@ Programda hazır model yoktur, model adlarını planlamacı kendisi yazar. Aşa�
 | IslemKaydi | İşlem geçmişinin bir satırı: model, işlem, miktar |
 | IModelUretimiDeposu (arayüz) | Ekle, Sil, Listele |
 | ModelUretimiDeposu : IModelUretimiDeposu | Kayıtları bellekte tutar |
-| ModelUretimiServisi | Formların çağırdığı işlemler; aynı model kontrolü ve işlem geçmişi |
+| ModelUretimiServisi | Formların çağırdığı işlemler; aynı model kontrolü, arama ve işlem geçmişi |
 
 ## Formlar
 
 | Form | Kim kullanır? | Ne yapar? |
 |---|---|---|
-| AnaForm | Herkes | Diğer formları açar; üretim durumunu ve işlem geçmişini gösterir |
+| AnaForm | Herkes | Diğer formları açar; üretim durumunu ve işlem geçmişini gösterir; model adına ve asortiye göre arama yapar |
 | PlanlamaciFormu | Planlamacı | Saya malzemesi kaydı ekler, düzeltir, siler |
 | SayaFormu | Saya tarafı | Bant başına verilen çifti girer |
 | BantBasiFormu | Bant başındaki kişi | Banda gönderilen çifti girer |
