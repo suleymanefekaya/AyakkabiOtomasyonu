@@ -18,7 +18,7 @@
         private void InitializeComponent()
         {
             lblModelAdi = new Label();
-            cmbModelAdi = new ComboBox();
+            txtModelAdi = new TextBox();
             lblAsorti = new Label();
             cmbAsorti = new ComboBox();
             lblDagilim = new Label();
@@ -37,10 +37,10 @@
             lblModelAdi.Size = new Size(52, 20);
             lblModelAdi.TabIndex = 8;
             lblModelAdi.Text = "Model";
-            cmbModelAdi.Location = new Point(120, 23);
-            cmbModelAdi.Name = "cmbModelAdi";
-            cmbModelAdi.Size = new Size(280, 28);
-            cmbModelAdi.TabIndex = 0;
+            txtModelAdi.Location = new Point(120, 23);
+            txtModelAdi.Name = "txtModelAdi";
+            txtModelAdi.Size = new Size(280, 27);
+            txtModelAdi.TabIndex = 0;
             lblAsorti.AutoSize = true;
             lblAsorti.Location = new Point(23, 72);
             lblAsorti.Name = "lblAsorti";
@@ -104,12 +104,12 @@
             lblMesaj.Name = "lblMesaj";
             lblMesaj.Size = new Size(667, 45);
             lblMesaj.TabIndex = 13;
-            lblMesaj.Text = "Model kutusundan seçin ya da yeni model adını elle yazın. Düzeltmek için sağdaki listeden seçin.";
+            lblMesaj.Text = "Model adını yazın, asortiyi seçin ve saya çiftini girin. Düzeltmek için sağdaki listeden seçin.";
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(714, 315);
             Controls.Add(lblModelAdi);
-            Controls.Add(cmbModelAdi);
+            Controls.Add(txtModelAdi);
             Controls.Add(lblAsorti);
             Controls.Add(cmbAsorti);
             Controls.Add(lblDagilim);
@@ -133,7 +133,7 @@
         #endregion
 
         private Label lblModelAdi;
-        private ComboBox cmbModelAdi;
+        private TextBox txtModelAdi;
         private Label lblAsorti;
         private ComboBox cmbAsorti;
         private Label lblDagilim;

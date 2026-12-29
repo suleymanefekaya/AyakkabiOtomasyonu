@@ -1,10 +1,13 @@
-﻿using AyakkabiOtomasyonu.DAL;
+﻿using System.Globalization;
+using AyakkabiOtomasyonu.DAL;
 using AyakkabiOtomasyonu.Entities;
 
 namespace AyakkabiOtomasyonu.BLL
 {
     public class ModelUretimiServisi
     {
+        private static readonly CultureInfo Turkce = new CultureInfo("tr-TR");
+
         private readonly IModelUretimiDeposu _depo = new ModelUretimiDeposu();
         private readonly List<IslemKaydi> _gecmis = new List<IslemKaydi>();
 
@@ -81,11 +84,17 @@ namespace AyakkabiOtomasyonu.BLL
         {
             foreach (ModelUretimi kayitli in _depo.Listele())
             {
-                if (kayitli != haric && kayitli.TamAd == tamAd)
+                if (kayitli != haric && AyniYazi(kayitli.TamAd, tamAd))
                     return true;
             }
 
             return false;
+        }
+
+        private static bool AyniYazi(string birinci, string ikinci)
+        {
+            return string.Compare(birinci, ikinci, true, Turkce) == 0
+                || string.Equals(birinci, ikinci, StringComparison.OrdinalIgnoreCase);
         }
     }
 }

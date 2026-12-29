@@ -8,14 +8,14 @@ Ayakkabı fabrikasında bir modelin saya malzemesinin girilmesini, sayanın bant
 
 | Kullanıcı | Uygulamada ne yapar? |
 |---|---|
-| Planlamacı | Verdiği saya malzemesinin çift sayısını elle girer (ör. Nize Airfry, 480 çift). |
+| Planlamacı | Model adını ve verdiği saya malzemesinin çift sayısını elle girer (ör. Nize Airfry, 480 çift). |
 | Saya tarafı | Banda iş gönderen kişiye verdiği çifti girer (ör. 120 çift). |
 | Bant başındaki kişi | Banda gönderdiği çifti girer (ör. 120 çift). |
 | Paketlemeci | Kapattığı koli sayısını girer (ör. 8 koli = 64 çift). |
 
 ## Örnek modeller
 
-Her modelin hem Merdane hem Garson üretimi olur. Garson olanların adının sonuna "2" eklenir.
+Programda hazır model yoktur, model adlarını planlamacı kendisi yazar. Aşağıdakiler yalnızca örnektir. Her modelin hem Merdane hem Garson üretimi olur. Garson olanların adının sonuna "2" eklenir.
 
 | Model | Merdane (40-44) | Garson (36-40) |
 |---|---|---|
@@ -74,7 +74,7 @@ Her modelin hem Merdane hem Garson üretimi olur. Garson olanların adının son
    Örnek: Bantta 56 çift var. 8 koli (64 çift) kapatma girişi reddedilir. 7 koli (56 çift) kabul edilir.
 4. **Asorti yalnızca Garson veya Merdane olabilir.**
 5. **Girilen sayılar sıfırdan büyük olmalı.**
-6. **Aynı model ve asorti ikinci kez kaydedilemez.**
+6. **Aynı model ve asorti ikinci kez kaydedilemez.** Büyük/küçük harf farkı yeni model sayılmaz.
 7. **Üretimi başlayan model silinemez.** Üretim, ilk çift bant başına verilince başlar.
 8. **Üretimi başlayan modelin adı ve asortisi değiştirilemez; saya çifti, bant başına verilen çiftin altına indirilemez.**
    Örnek: 120 çift bant başına verildi. Saya çiftini 100 yapma girişi reddedilir.

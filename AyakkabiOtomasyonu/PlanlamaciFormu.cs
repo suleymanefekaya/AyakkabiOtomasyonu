@@ -12,10 +12,6 @@ namespace AyakkabiOtomasyonu
             InitializeComponent();
             _servis = servis;
 
-            cmbModelAdi.Items.Add("Nize Airfry");
-            cmbModelAdi.Items.Add("Pura Terfi");
-            cmbModelAdi.Items.Add("Abidas Tren");
-
             Asorti[] asortiler = { new MerdaneAsorti(), new GarsonAsorti() };
 
             cmbAsorti.DisplayMember = nameof(Asorti.Ad);
@@ -30,7 +26,7 @@ namespace AyakkabiOtomasyonu
 
         private void btnEkle_Click(object? sender, EventArgs e)
         {
-            string modelAdi = cmbModelAdi.Text.Trim();
+            string modelAdi = txtModelAdi.Text.Trim();
             if (modelAdi.Length == 0)
             {
                 lblMesaj.Text = "Model adını girin.";
@@ -69,7 +65,7 @@ namespace AyakkabiOtomasyonu
                 return;
             }
 
-            string modelAdi = cmbModelAdi.Text.Trim();
+            string modelAdi = txtModelAdi.Text.Trim();
             if (modelAdi.Length == 0)
             {
                 lblMesaj.Text = "Model adını girin.";
@@ -124,7 +120,7 @@ namespace AyakkabiOtomasyonu
             if (lstModeller.SelectedItem is not ModelUretimi secili)
                 return;
 
-            cmbModelAdi.Text = secili.ModelAdi;
+            txtModelAdi.Text = secili.ModelAdi;
             txtSayaCift.Text = secili.SayaMalzemesiCift.ToString();
 
             foreach (Asorti asorti in cmbAsorti.Items)
