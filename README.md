@@ -10,6 +10,8 @@ Kullanıcılar: Planlamacı, saya tarafı, bant başındaki kişi, paketlemeci, 
 
 Ayrıntılı kapsam ve iş kuralları: [docs/kapsam.md](docs/kapsam.md)
 
+Sınıf diyagramı: [docs/uml.md](docs/uml.md)
+
 ## Grup üyeleri
 
 - Süleyman Efe Kaya (bireysel proje)
