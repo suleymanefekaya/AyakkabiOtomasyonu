@@ -73,7 +73,7 @@ namespace AyakkabiOtomasyonu
             dgvSatislar.Rows.Clear();
             foreach (KoliSatisi satis in _servis.SatislariAl())
             {
-                dgvSatislar.Rows.Add(satis.Tarih.ToString("dd.MM.yyyy HH:mm"), satis.MusteriAdi,
+                dgvSatislar.Rows.Add(satis.Tarih, satis.MusteriAdi,
                     satis.Uretim.TamAd, satis.KoliSayisi, satis.CiftSayisi);
             }
         }

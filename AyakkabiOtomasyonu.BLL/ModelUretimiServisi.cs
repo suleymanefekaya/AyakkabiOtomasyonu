@@ -1,13 +1,10 @@
-﻿using System.Globalization;
-using AyakkabiOtomasyonu.DAL;
+﻿using AyakkabiOtomasyonu.DAL;
 using AyakkabiOtomasyonu.Entities;
 
 namespace AyakkabiOtomasyonu.BLL
 {
     public class ModelUretimiServisi
     {
-        private static readonly CultureInfo Turkce = new CultureInfo("tr-TR");
-
         private readonly IModelUretimiDeposu _depo = new ModelUretimiDeposu();
         private readonly IKoliSatisiDeposu _satisDeposu = new KoliSatisiDeposu();
         private readonly List<IslemKaydi> _gecmis = new List<IslemKaydi>();
@@ -19,14 +16,14 @@ namespace AyakkabiOtomasyonu.BLL
 
         public ModelUretimi[] Ara(string aranan, string asortiAdi)
         {
-            string metin = aranan.Trim();
+            string metin = BuyukHarfYap(aranan);
             List<ModelUretimi> bulunanlar = new List<ModelUretimi>();
 
             foreach (ModelUretimi uretim in _depo.Listele())
             {
                 bool asortiUygun = asortiAdi.Length == 0 || uretim.Asorti.Ad == asortiAdi;
 
-                if (asortiUygun && Iceriyor(uretim.TamAd, metin))
+                if (asortiUygun && BuyukHarfYap(uretim.TamAd).Contains(metin))
                     bulunanlar.Add(uretim);
             }
 
@@ -120,23 +117,27 @@ namespace AyakkabiOtomasyonu.BLL
         {
             foreach (ModelUretimi kayitli in _depo.Listele())
             {
-                if (kayitli != haric && AyniYazi(kayitli.TamAd, tamAd))
+                if (kayitli != haric && BuyukHarfYap(kayitli.TamAd) == BuyukHarfYap(tamAd))
                     return true;
             }
 
             return false;
         }
 
-        private static bool Iceriyor(string yazi, string aranan)
+        // ı ve İ harfleri I sayılır; böylece büyük/küçük harf farkı aramayı etkilemez.
+        private static string BuyukHarfYap(string yazi)
         {
-            return Turkce.CompareInfo.IndexOf(yazi, aranan, CompareOptions.IgnoreCase) >= 0
-                || yazi.Contains(aranan, StringComparison.OrdinalIgnoreCase);
-        }
+            string sonuc = "";
 
-        private static bool AyniYazi(string birinci, string ikinci)
-        {
-            return string.Compare(birinci, ikinci, true, Turkce) == 0
-                || string.Equals(birinci, ikinci, StringComparison.OrdinalIgnoreCase);
+            foreach (char harf in yazi.Trim())
+            {
+                if (harf == 'ı' || harf == 'İ')
+                    sonuc = sonuc + 'I';
+                else
+                    sonuc = sonuc + harf;
+            }
+
+            return sonuc.ToUpperInvariant();
         }
     }
 }
