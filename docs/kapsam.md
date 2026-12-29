@@ -2,20 +2,21 @@
 
 ## Uygulama ne yapar?
 
-Ayakkabı fabrikasında bir modelin saya malzemesinin girilmesini, sayanın bant başına verilmesini, bant başından banda gönderilmesini ve banttan çıkan çiftlerin koliye girmesini takip eder.
+Ayakkabı fabrikasında bir modelin saya malzemesinin girilmesini, sayanın bant başına verilmesini, bant başından banda gönderilmesini ve banttan çıkan çiftlerin koliye girmesini ve kolilerin müşteriye satılmasını takip eder.
 
 ## Kim kullanır?
 
 | Kullanıcı | Uygulamada ne yapar? |
 |---|---|
-| Planlamacı | Verdiği saya malzemesinin çift sayısını elle girer (ör. Nize Airfry, 480 çift). |
+| Planlamacı | Model adını ve verdiği saya malzemesinin çift sayısını elle girer (ör. Nize Airfry, 480 çift). |
 | Saya tarafı | Banda iş gönderen kişiye verdiği çifti girer (ör. 120 çift). |
 | Bant başındaki kişi | Banda gönderdiği çifti girer (ör. 120 çift). |
 | Paketlemeci | Kapattığı koli sayısını girer (ör. 8 koli = 64 çift). |
+| Depocu | Müşteri adını ve müşteriye satılan koli sayısını girer (ör. 5 koli). |
 
 ## Örnek modeller
 
-Her modelin hem Merdane hem Garson üretimi olur. Garson olanların adının sonuna "2" eklenir.
+Programda hazır model yoktur, model adlarını planlamacı kendisi yazar. Aşağıdakiler yalnızca örnektir. Her modelin hem Merdane hem Garson üretimi olur. Garson olanların adının sonuna "2" eklenir.
 
 | Model | Merdane (40-44) | Garson (36-40) |
 |---|---|---|
@@ -32,6 +33,8 @@ Her modelin hem Merdane hem Garson üretimi olur. Garson olanların adının son
 | 3 | Bant başı 120 çifti banda gönderdi | 360 | 0 | 120 | 0 |
 | 4 | Paketlemeci 8 koli kapattı (64 çift) | 360 | 0 | 56 | 8 |
 
+Ardından depocu bir müşteriye 5 koli satarsa depoda 3 koli kalır.
+
 ## Asortiler
 
 1 koli = 8 çift. Bir modelin bütün kolileri aynı asortidedir.
@@ -45,24 +48,28 @@ Her modelin hem Merdane hem Garson üretimi olur. Garson olanların adının son
 
 | Sınıf | Açıklama |
 |---|---|
-| ModelUretimi | Model adı, asorti, saya malzemesi çifti; Duzelt / BantBasinaVer / BandaGonder / KoliKapat; tam ad, bekleyen saya, bant başında bekleyen çift, banttaki çift, kapatılan koli |
+| ModelUretimi | Model adı, asorti, saya malzemesi çifti; Duzelt / BantBasinaVer / BandaGonder / KoliKapat / KoliSat; tam ad, bekleyen saya, bant başında bekleyen çift, banttaki çift, kapatılan, depodaki ve satılan koli |
 | Asorti (soyut) | Asortinin adı; NumaraDagilimi (abstract), TamAdOlustur (virtual) |
 | GarsonAsorti : Asorti | Garson dağılımı; model adının sonuna "2" ekler |
 | MerdaneAsorti : Asorti | Merdane dağılımı; model adını değiştirmez |
+| KoliSatisi | Bir satış: model, müşteri adı, koli sayısı, tarih |
 | IslemKaydi | İşlem geçmişinin bir satırı: model, işlem, miktar |
 | IModelUretimiDeposu (arayüz) | Ekle, Sil, Listele |
 | ModelUretimiDeposu : IModelUretimiDeposu | Kayıtları bellekte tutar |
-| ModelUretimiServisi | Formların çağırdığı işlemler; aynı model kontrolü ve işlem geçmişi |
+| IKoliSatisiDeposu (arayüz) | Ekle, Listele |
+| KoliSatisiDeposu : IKoliSatisiDeposu | Satışları bellekte tutar |
+| ModelUretimiServisi | Formların çağırdığı işlemler; aynı model kontrolü, arama ve işlem geçmişi |
 
 ## Formlar
 
 | Form | Kim kullanır? | Ne yapar? |
 |---|---|---|
-| AnaForm | Herkes | Diğer formları açar; üretim durumunu ve işlem geçmişini gösterir |
+| AnaForm | Herkes | Diğer formları açar; üretim durumunu ve işlem geçmişini gösterir; model adına ve asortiye göre arama yapar |
 | PlanlamaciFormu | Planlamacı | Saya malzemesi kaydı ekler, düzeltir, siler |
 | SayaFormu | Saya tarafı | Bant başına verilen çifti girer |
 | BantBasiFormu | Bant başındaki kişi | Banda gönderilen çifti girer |
 | PaketlemeFormu | Paketlemeci | Kapatılan koliyi girer |
+| DepoFormu | Depocu | Müşteriye koli satar; satışları listeler |
 
 ## İş kuralları
 
@@ -74,7 +81,9 @@ Her modelin hem Merdane hem Garson üretimi olur. Garson olanların adının son
    Örnek: Bantta 56 çift var. 8 koli (64 çift) kapatma girişi reddedilir. 7 koli (56 çift) kabul edilir.
 4. **Asorti yalnızca Garson veya Merdane olabilir.**
 5. **Girilen sayılar sıfırdan büyük olmalı.**
-6. **Aynı model ve asorti ikinci kez kaydedilemez.**
+6. **Aynı model ve asorti ikinci kez kaydedilemez.** Büyük/küçük harf farkı yeni model sayılmaz.
 7. **Üretimi başlayan model silinemez.** Üretim, ilk çift bant başına verilince başlar.
 8. **Üretimi başlayan modelin adı ve asortisi değiştirilemez; saya çifti, bant başına verilen çiftin altına indirilemez.**
    Örnek: 120 çift bant başına verildi. Saya çiftini 100 yapma girişi reddedilir.
+9. **Depoda olandan fazla koli satılamaz.** Depodaki koli = kapatılan koli - satılan koli.
+   Örnek: Depoda 3 koli var. 4 kolilik satış reddedilir.

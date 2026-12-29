@@ -10,6 +10,23 @@ namespace AyakkabiOtomasyonu
         public AnaForm()
         {
             InitializeComponent();
+            cmbAsortiFiltre.SelectedIndex = 0;
+        }
+
+        private void txtArama_TextChanged(object? sender, EventArgs e)
+        {
+            UretimiGoster();
+        }
+
+        private void cmbAsortiFiltre_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            UretimiGoster();
+        }
+
+        private void btnTemizle_Click(object? sender, EventArgs e)
+        {
+            txtArama.Clear();
+            cmbAsortiFiltre.SelectedIndex = 0;
         }
 
         private void btnPlanlamaci_Click(object? sender, EventArgs e)
@@ -40,16 +57,35 @@ namespace AyakkabiOtomasyonu
             TablolariGoster();
         }
 
+        private void btnDepo_Click(object? sender, EventArgs e)
+        {
+            using DepoFormu form = new DepoFormu(_servis);
+            form.ShowDialog(this);
+            TablolariGoster();
+        }
+
         private void TablolariGoster()
         {
+            UretimiGoster();
+            GecmisiGoster();
+        }
+
+        private void UretimiGoster()
+        {
+            string asortiAdi = cmbAsortiFiltre.SelectedIndex > 0 ? cmbAsortiFiltre.Text : "";
+
             dgvUretim.Rows.Clear();
-            foreach (ModelUretimi uretim in _servis.Listele())
+            foreach (ModelUretimi uretim in _servis.Ara(txtArama.Text, asortiAdi))
             {
                 dgvUretim.Rows.Add(uretim.TamAd, uretim.Asorti.Ad, uretim.SayaMalzemesiCift,
                     uretim.BekleyenSaya, uretim.BantBasindaBekleyenCift, uretim.BanttakiCift,
-                    uretim.KapatilanKoli + " koli (" + uretim.KoliyeGirenCift + " çift)");
+                    uretim.KapatilanKoli + " koli (" + uretim.KoliyeGirenCift + " çift)",
+                    uretim.DepodakiKoli + " koli", uretim.SatilanKoli + " koli");
             }
+        }
 
+        private void GecmisiGoster()
+        {
             dgvGecmis.Rows.Clear();
             foreach (IslemKaydi kayit in _servis.GecmisiAl())
             {

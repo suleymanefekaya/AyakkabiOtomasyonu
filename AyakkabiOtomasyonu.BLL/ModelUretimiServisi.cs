@@ -6,11 +6,28 @@ namespace AyakkabiOtomasyonu.BLL
     public class ModelUretimiServisi
     {
         private readonly IModelUretimiDeposu _depo = new ModelUretimiDeposu();
+        private readonly IKoliSatisiDeposu _satisDeposu = new KoliSatisiDeposu();
         private readonly List<IslemKaydi> _gecmis = new List<IslemKaydi>();
 
         public ModelUretimi[] Listele()
         {
             return _depo.Listele();
+        }
+
+        public ModelUretimi[] Ara(string aranan, string asortiAdi)
+        {
+            string metin = BuyukHarfYap(aranan);
+            List<ModelUretimi> bulunanlar = new List<ModelUretimi>();
+
+            foreach (ModelUretimi uretim in _depo.Listele())
+            {
+                bool asortiUygun = asortiAdi.Length == 0 || uretim.Asorti.Ad == asortiAdi;
+
+                if (asortiUygun && BuyukHarfYap(uretim.TamAd).Contains(metin))
+                    bulunanlar.Add(uretim);
+            }
+
+            return bulunanlar.ToArray();
         }
 
         public IslemKaydi[] GecmisiAl()
@@ -77,15 +94,50 @@ namespace AyakkabiOtomasyonu.BLL
             return true;
         }
 
+        public bool KoliSat(ModelUretimi uretim, string musteriAdi, int koliSayisi)
+        {
+            if (string.IsNullOrWhiteSpace(musteriAdi))
+                return false;
+
+            if (!uretim.KoliSat(koliSayisi))
+                return false;
+
+            KoliSatisi satis = new KoliSatisi(uretim, musteriAdi, koliSayisi);
+            _satisDeposu.Ekle(satis);
+            _gecmis.Add(new IslemKaydi(uretim.TamAd, "Koli satıldı: " + satis.MusteriAdi, koliSayisi + " koli (" + satis.CiftSayisi + " çift)"));
+            return true;
+        }
+
+        public KoliSatisi[] SatislariAl()
+        {
+            return _satisDeposu.Listele();
+        }
+
         private bool AyniModelVar(string tamAd, ModelUretimi haric)
         {
             foreach (ModelUretimi kayitli in _depo.Listele())
             {
-                if (kayitli != haric && kayitli.TamAd == tamAd)
+                if (kayitli != haric && BuyukHarfYap(kayitli.TamAd) == BuyukHarfYap(tamAd))
                     return true;
             }
 
             return false;
+        }
+
+        // ı ve İ harfleri I sayılır; böylece büyük/küçük harf farkı aramayı etkilemez.
+        private static string BuyukHarfYap(string yazi)
+        {
+            string sonuc = "";
+
+            foreach (char harf in yazi.Trim())
+            {
+                if (harf == 'ı' || harf == 'İ')
+                    sonuc = sonuc + 'I';
+                else
+                    sonuc = sonuc + harf;
+            }
+
+            return sonuc.ToUpperInvariant();
         }
     }
 }

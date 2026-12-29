@@ -9,6 +9,7 @@ namespace AyakkabiOtomasyonu.Entities
         public int BantBasinaVerilenCift { get; private set; }
         public int BandaGonderilenCift { get; private set; }
         public int KoliyeGirenCift { get; private set; }
+        public int SatilanKoli { get; private set; }
 
         public string TamAd
         {
@@ -58,6 +59,14 @@ namespace AyakkabiOtomasyonu.Entities
             }
         }
 
+        public int DepodakiKoli
+        {
+            get
+            {
+                return KapatilanKoli - SatilanKoli;
+            }
+        }
+
         public bool UretimBasladi
         {
             get
@@ -86,6 +95,7 @@ namespace AyakkabiOtomasyonu.Entities
             BantBasinaVerilenCift = 0;
             BandaGonderilenCift = 0;
             KoliyeGirenCift = 0;
+            SatilanKoli = 0;
         }
 
         public bool Duzelt(string modelAdi, Asorti asorti, int sayaMalzemesiCift)
@@ -138,6 +148,18 @@ namespace AyakkabiOtomasyonu.Entities
                 return false;
 
             KoliyeGirenCift = KoliyeGirenCift + koliSayisi * KoliBasinaCift;
+            return true;
+        }
+
+        public bool KoliSat(int koliSayisi)
+        {
+            if (koliSayisi <= 0)
+                return false;
+
+            if (koliSayisi > DepodakiKoli)
+                return false;
+
+            SatilanKoli = SatilanKoli + koliSayisi;
             return true;
         }
     }
