@@ -9,6 +9,7 @@ namespace AyakkabiOtomasyonu.BLL
         private static readonly CultureInfo Turkce = new CultureInfo("tr-TR");
 
         private readonly IModelUretimiDeposu _depo = new ModelUretimiDeposu();
+        private readonly IKoliSatisiDeposu _satisDeposu = new KoliSatisiDeposu();
         private readonly List<IslemKaydi> _gecmis = new List<IslemKaydi>();
 
         public ModelUretimi[] Listele()
@@ -94,6 +95,25 @@ namespace AyakkabiOtomasyonu.BLL
 
             _gecmis.Add(new IslemKaydi(uretim.TamAd, "Koli kapatıldı", koliSayisi + " koli (" + koliSayisi * uretim.KoliBasinaCift + " çift)"));
             return true;
+        }
+
+        public bool KoliSat(ModelUretimi uretim, string musteriAdi, int koliSayisi)
+        {
+            if (string.IsNullOrWhiteSpace(musteriAdi))
+                return false;
+
+            if (!uretim.KoliSat(koliSayisi))
+                return false;
+
+            KoliSatisi satis = new KoliSatisi(uretim, musteriAdi, koliSayisi);
+            _satisDeposu.Ekle(satis);
+            _gecmis.Add(new IslemKaydi(uretim.TamAd, "Koli satıldı: " + satis.MusteriAdi, koliSayisi + " koli (" + satis.CiftSayisi + " çift)"));
+            return true;
+        }
+
+        public KoliSatisi[] SatislariAl()
+        {
+            return _satisDeposu.Listele();
         }
 
         private bool AyniModelVar(string tamAd, ModelUretimi haric)

@@ -57,6 +57,13 @@ namespace AyakkabiOtomasyonu
             TablolariGoster();
         }
 
+        private void btnDepo_Click(object? sender, EventArgs e)
+        {
+            using DepoFormu form = new DepoFormu(_servis);
+            form.ShowDialog(this);
+            TablolariGoster();
+        }
+
         private void TablolariGoster()
         {
             UretimiGoster();
@@ -72,7 +79,8 @@ namespace AyakkabiOtomasyonu
             {
                 dgvUretim.Rows.Add(uretim.TamAd, uretim.Asorti.Ad, uretim.SayaMalzemesiCift,
                     uretim.BekleyenSaya, uretim.BantBasindaBekleyenCift, uretim.BanttakiCift,
-                    uretim.KapatilanKoli + " koli (" + uretim.KoliyeGirenCift + " çift)");
+                    uretim.KapatilanKoli + " koli (" + uretim.KoliyeGirenCift + " çift)",
+                    uretim.DepodakiKoli + " koli", uretim.SatilanKoli + " koli");
             }
         }
 

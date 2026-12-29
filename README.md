@@ -4,9 +4,9 @@ IYZ2209 Nesne Yönelimli Programlama dönem projesi (2026–2027 Güz), grup G03
 
 ## Amaç
 
-Ayakkabı fabrikasında bir modelin saya malzemesinin girilmesini, sayanın bant başına verilmesini, bant başından banda gönderilmesini ve banttan çıkan çiftlerin koliye girmesini takip eden bir Windows Forms masaüstü uygulaması.
+Ayakkabı fabrikasında bir modelin saya malzemesinin girilmesini, sayanın bant başına verilmesini, bant başından banda gönderilmesini ve banttan çıkan çiftlerin koliye girmesini ve kolilerin müşteriye satılmasını takip eden bir Windows Forms masaüstü uygulaması.
 
-Kullanıcılar: Planlamacı, saya tarafı, bant başındaki kişi, paketlemeci.
+Kullanıcılar: Planlamacı, saya tarafı, bant başındaki kişi, paketlemeci, depocu.
 
 Ayrıntılı kapsam ve iş kuralları: [docs/kapsam.md](docs/kapsam.md)
 
@@ -25,7 +25,7 @@ Ayrıntılı kapsam ve iş kuralları: [docs/kapsam.md](docs/kapsam.md)
 | Proje | Katman | Sorumluluk |
 |---|---|---|
 | AyakkabiOtomasyonu | UI / WinForms | Girdiyi alır, servisi çağırır, sonucu gösterir |
-| AyakkabiOtomasyonu.Entities | Model | ModelUretimi, Asorti (soyut), GarsonAsorti, MerdaneAsorti, IslemKaydi |
+| AyakkabiOtomasyonu.Entities | Model | ModelUretimi, Asorti (soyut), GarsonAsorti, MerdaneAsorti, KoliSatisi, IslemKaydi |
 | AyakkabiOtomasyonu.BLL | İş mantığı | Kuralları uygular, veri erişimini çağırır |
 | AyakkabiOtomasyonu.DAL | Veri erişimi | Kayıtları okur ve kaydeder |
 
