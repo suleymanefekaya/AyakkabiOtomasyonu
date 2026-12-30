@@ -64,6 +64,12 @@ namespace AyakkabiOtomasyonu
             TablolariGoster();
         }
 
+        private void btnMudur_Click(object? sender, EventArgs e)
+        {
+            using MudurFormu form = new MudurFormu(_servis);
+            form.ShowDialog(this);
+        }
+
         private void TablolariGoster()
         {
             UretimiGoster();

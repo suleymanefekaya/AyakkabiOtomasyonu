@@ -113,6 +113,11 @@ namespace AyakkabiOtomasyonu.BLL
             return _satisDeposu.Listele();
         }
 
+        public UretimRaporu RaporAl()
+        {
+            return new UretimRaporu(Listele(), SatislariAl());
+        }
+
         private bool AyniModelVar(string tamAd, ModelUretimi haric)
         {
             foreach (ModelUretimi kayitli in _depo.Listele())
