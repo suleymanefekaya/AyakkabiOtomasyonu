@@ -13,6 +13,7 @@ Ayakkabı fabrikasında bir modelin saya malzemesinin girilmesini, sayanın bant
 | Bant başındaki kişi | Banda gönderdiği çifti girer (ör. 120 çift). |
 | Paketlemeci | Kapattığı koli sayısını girer (ör. 8 koli = 64 çift). |
 | Depocu | Müşteri adını ve müşteriye satılan koli sayısını girer (ör. 5 koli). |
+| Üretim müdürü | Bütün modellerin toplamını ve satışları görür, raporu dosyaya kaydeder. |
 
 ## Örnek modeller
 
@@ -54,6 +55,7 @@ Ardından depocu bir müşteriye 5 koli satarsa depoda 3 koli kalır.
 | MerdaneAsorti : Asorti | Merdane dağılımı; model adını değiştirmez |
 | KoliSatisi | Bir satış: model, müşteri adı, koli sayısı, tarih |
 | IslemKaydi | İşlem geçmişinin bir satırı: model, işlem, miktar |
+| UretimRaporu | Bütün modellerin toplamları; RaporSatirlari |
 | IModelUretimiDeposu (arayüz) | Ekle, Sil, Listele |
 | ModelUretimiDeposu : IModelUretimiDeposu | Kayıtları bellekte tutar |
 | IKoliSatisiDeposu (arayüz) | Ekle, Listele |
@@ -70,6 +72,7 @@ Ardından depocu bir müşteriye 5 koli satarsa depoda 3 koli kalır.
 | BantBasiFormu | Bant başındaki kişi | Banda gönderilen çifti girer |
 | PaketlemeFormu | Paketlemeci | Kapatılan koliyi girer |
 | DepoFormu | Depocu | Müşteriye koli satar; satışları listeler |
+| MudurFormu | Üretim müdürü | Üretim raporunu gösterir, metin dosyasına kaydeder |
 
 ## İş kuralları
 

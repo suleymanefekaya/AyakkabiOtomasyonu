@@ -51,6 +51,18 @@ classDiagram
         +string Islem
         +string Miktar
     }
+    class UretimRaporu {
+        -ModelUretimi[] _uretimler
+        -KoliSatisi[] _satislar
+        +int ToplamSayaCift
+        +int ToplamBekleyenSaya
+        +int ToplamBantBasinda
+        +int ToplamBantta
+        +int ToplamKapatilanKoli
+        +int ToplamDepodakiKoli
+        +int ToplamSatilanKoli
+        +RaporSatirlari() string[]
+    }
     class IModelUretimiDeposu {
         <<interface>>
         +Ekle(ModelUretimi uretim) void
@@ -76,6 +88,7 @@ classDiagram
         +KoliKapat(ModelUretimi uretim, int koliSayisi) bool
         +KoliSat(ModelUretimi uretim, string musteriAdi, int koliSayisi) bool
         +SatislariAl() KoliSatisi[]
+        +RaporAl() UretimRaporu
     }
 
     Asorti <|-- GarsonAsorti
@@ -89,6 +102,9 @@ classDiagram
     ModelUretimiServisi --> IModelUretimiDeposu
     ModelUretimiServisi --> IKoliSatisiDeposu
     ModelUretimiServisi o-- IslemKaydi
+    ModelUretimiServisi ..> UretimRaporu
+    UretimRaporu o-- ModelUretimi
+    UretimRaporu o-- KoliSatisi
 ```
 
-Formlar (AnaForm, PlanlamaciFormu, SayaFormu, BantBasiFormu, PaketlemeFormu, DepoFormu) işlemleri `ModelUretimiServisi` üzerinden yapar; depolara doğrudan erişmez.
+Formlar (AnaForm, PlanlamaciFormu, SayaFormu, BantBasiFormu, PaketlemeFormu, DepoFormu, MudurFormu) işlemleri `ModelUretimiServisi` üzerinden yapar; depolara doğrudan erişmez.
