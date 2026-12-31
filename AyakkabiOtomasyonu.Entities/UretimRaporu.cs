@@ -1,4 +1,4 @@
-namespace AyakkabiOtomasyonu.Entities
+﻿namespace AyakkabiOtomasyonu.Entities
 {
     public class UretimRaporu
     {
@@ -28,6 +28,16 @@ namespace AyakkabiOtomasyonu.Entities
                 ToplamDepodakiKoli = ToplamDepodakiKoli + uretim.DepodakiKoli;
                 ToplamSatilanKoli = ToplamSatilanKoli + uretim.SatilanKoli;
             }
+        }
+
+        public ModelUretimi[] UretimleriAl()
+        {
+            return _uretimler;
+        }
+
+        public KoliSatisi[] SatislariAl()
+        {
+            return _satislar;
         }
 
         public string[] RaporSatirlari()

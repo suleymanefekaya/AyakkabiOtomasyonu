@@ -1,22 +1,22 @@
-using AyakkabiOtomasyonu.BLL;
+﻿using AyakkabiOtomasyonu.BLL;
 using AyakkabiOtomasyonu.Entities;
 
 namespace AyakkabiOtomasyonu
 {
     public partial class MudurFormu : Form
     {
-        private readonly ModelUretimiServisi _servis;
+        private readonly UretimRaporu _rapor;
 
         public MudurFormu(ModelUretimiServisi servis)
         {
             InitializeComponent();
-            _servis = servis;
+            _rapor = servis.RaporAl();
             RaporuGoster();
         }
 
         private void btnKaydet_Click(object? sender, EventArgs e)
         {
-            if (_servis.Listele().Length == 0)
+            if (_rapor.ToplamSayaCift == 0)
             {
                 lblMesaj.Text = "Kaydedilecek üretim yok.";
                 return;
@@ -33,11 +33,9 @@ namespace AyakkabiOtomasyonu
 
         private void DosyayaYaz(string dosyaAdi)
         {
-            UretimRaporu rapor = _servis.RaporAl();
-
             try
             {
-                File.WriteAllLines(dosyaAdi, rapor.RaporSatirlari());
+                File.WriteAllLines(dosyaAdi, _rapor.RaporSatirlari());
                 lblMesaj.Text = "Rapor kaydedildi.";
             }
             catch (UnauthorizedAccessException)
@@ -52,12 +50,26 @@ namespace AyakkabiOtomasyonu
 
         private void RaporuGoster()
         {
-            UretimRaporu rapor = _servis.RaporAl();
+            lblSaya.Text = "Saya: " + _rapor.ToplamSayaCift + " çift";
+            lblBekleyen.Text = "Bekleyen: " + _rapor.ToplamBekleyenSaya + " çift";
+            lblBantBasinda.Text = "Bant başında: " + _rapor.ToplamBantBasinda + " çift";
+            lblBantta.Text = "Bantta: " + _rapor.ToplamBantta + " çift";
+            lblKapatilan.Text = "Kapatılan: " + _rapor.ToplamKapatilanKoli + " koli";
+            lblDepoda.Text = "Depoda: " + _rapor.ToplamDepodakiKoli + " koli";
+            lblSatilan.Text = "Satılan: " + _rapor.ToplamSatilanKoli + " koli";
 
-            lstRapor.Items.Clear();
-            foreach (string satir in rapor.RaporSatirlari())
+            dgvModeller.Rows.Clear();
+            foreach (ModelUretimi uretim in _rapor.UretimleriAl())
             {
-                lstRapor.Items.Add(satir);
+                dgvModeller.Rows.Add(uretim.TamAd, uretim.Asorti.Ad, uretim.SayaMalzemesiCift,
+                    uretim.DepodakiKoli + " koli", uretim.SatilanKoli + " koli");
+            }
+
+            dgvSatislar.Rows.Clear();
+            foreach (KoliSatisi satis in _rapor.SatislariAl())
+            {
+                dgvSatislar.Rows.Add(satis.Tarih, satis.MusteriAdi,
+                    satis.Uretim.TamAd, satis.KoliSayisi);
             }
         }
     }

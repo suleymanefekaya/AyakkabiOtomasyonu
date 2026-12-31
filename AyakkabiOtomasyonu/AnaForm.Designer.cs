@@ -40,6 +40,7 @@
             colSatilan = new DataGridViewTextBoxColumn();
             lblGecmis = new Label();
             dgvGecmis = new DataGridView();
+            lblMesaj = new Label();
             colGecmisModel = new DataGridViewTextBoxColumn();
             colIslem = new DataGridViewTextBoxColumn();
             colMiktar = new DataGridViewTextBoxColumn();
@@ -164,7 +165,7 @@
             lblGecmis.Name = "lblGecmis";
             lblGecmis.Size = new Size(110, 20);
             lblGecmis.TabIndex = 7;
-            lblGecmis.Text = "İşlem geçmişi";
+            lblGecmis.Text = "İşlem geçmişi (program açıldığından beri)";
             dgvGecmis.AllowUserToAddRows = false;
             dgvGecmis.AllowUserToDeleteRows = false;
             dgvGecmis.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
@@ -185,9 +186,13 @@
             colMiktar.HeaderText = "Miktar";
             colMiktar.Name = "colMiktar";
             colMiktar.ReadOnly = true;
+            lblMesaj.Location = new Point(23, 595);
+            lblMesaj.Name = "lblMesaj";
+            lblMesaj.Size = new Size(868, 24);
+            lblMesaj.TabIndex = 14;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(914, 610);
+            ClientSize = new Size(914, 628);
             Controls.Add(btnPlanlamaci);
             Controls.Add(btnSaya);
             Controls.Add(btnBantBasi);
@@ -202,6 +207,7 @@
             Controls.Add(dgvUretim);
             Controls.Add(lblGecmis);
             Controls.Add(dgvGecmis);
+            Controls.Add(lblMesaj);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             Name = "AnaForm";
@@ -238,6 +244,7 @@
         private DataGridViewTextBoxColumn colSatilan;
         private Label lblGecmis;
         private DataGridView dgvGecmis;
+        private Label lblMesaj;
         private DataGridViewTextBoxColumn colGecmisModel;
         private DataGridViewTextBoxColumn colIslem;
         private DataGridViewTextBoxColumn colMiktar;

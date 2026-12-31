@@ -18,6 +18,8 @@ classDiagram
         +NumaraDagilimi() string
     }
     class ModelUretimi {
+        +int Id
+        +int Surum
         +string ModelAdi
         +Asorti Asorti
         +int SayaMalzemesiCift
@@ -33,18 +35,27 @@ classDiagram
         +int KapatilanKoli
         +int DepodakiKoli
         +bool UretimBasladi
+        +KayitBilgisiVer(int id, int surum) void
         +Duzelt(string modelAdi, Asorti asorti, int sayaMalzemesiCift) bool
+        +SayaEkle(int cift) bool
         +BantBasinaVer(int cift) bool
         +BandaGonder(int cift) bool
         +KoliKapat(int koliSayisi) bool
         +KoliSat(int koliSayisi) bool
+        +SayaEksilt(int cift) bool
+        +SayayiGeriAl(int cift) bool
+        +BanttanGeriAl(int cift) bool
+        +KoliGeriAc(int koliSayisi) bool
+        +SatisiGeriAl(int koliSayisi) bool
     }
     class KoliSatisi {
+        +int Id
         +ModelUretimi Uretim
         +string MusteriAdi
         +int KoliSayisi
         +DateTime Tarih
         +int CiftSayisi
+        +KayitBilgisiVer(int id) void
     }
     class IslemKaydi {
         +string ModelAdi
@@ -61,21 +72,32 @@ classDiagram
         +int ToplamKapatilanKoli
         +int ToplamDepodakiKoli
         +int ToplamSatilanKoli
+        +UretimleriAl() ModelUretimi[]
+        +SatislariAl() KoliSatisi[]
         +RaporSatirlari() string[]
     }
     class IModelUretimiDeposu {
         <<interface>>
-        +Ekle(ModelUretimi uretim) void
+        +Ekle(ModelUretimi uretim) bool
+        +Guncelle(ModelUretimi uretim) void
         +Sil(ModelUretimi uretim) void
         +Listele() ModelUretimi[]
     }
     class IKoliSatisiDeposu {
         <<interface>>
         +Ekle(KoliSatisi satis) void
+        +Sil(KoliSatisi satis) void
         +Listele() KoliSatisi[]
     }
     class ModelUretimiDeposu
     class KoliSatisiDeposu
+    class MySqlModelUretimiDeposu
+    class MySqlKoliSatisiDeposu
+    class MySqlBaglantisi {
+        -string _baglantiDizesi
+        +Ac() MySqlConnection
+        +HataAciklamasi(Exception hata)$ string
+    }
     class ModelUretimiServisi {
         +Listele() ModelUretimi[]
         +Ara(string aranan, string asortiAdi) ModelUretimi[]
@@ -87,6 +109,13 @@ classDiagram
         +BandaGonder(ModelUretimi uretim, int cift) bool
         +KoliKapat(ModelUretimi uretim, int koliSayisi) bool
         +KoliSat(ModelUretimi uretim, string musteriAdi, int koliSayisi) bool
+        +SayaEkle(ModelUretimi uretim, int cift) bool
+        +SayaEksilt(ModelUretimi uretim, int cift) bool
+        +SayayiGeriAl(ModelUretimi uretim, int cift) bool
+        +BanttanGeriAl(ModelUretimi uretim, int cift) bool
+        +KoliGeriAc(ModelUretimi uretim, int koliSayisi) bool
+        +SatisIptal(KoliSatisi satis) bool
+        +ModelBul(string tamAd) ModelUretimi
         +SatislariAl() KoliSatisi[]
         +RaporAl() UretimRaporu
     }
@@ -94,9 +123,14 @@ classDiagram
     Asorti <|-- GarsonAsorti
     Asorti <|-- MerdaneAsorti
     ModelUretimi --> Asorti
-    KoliSatisi --> ModelUretimi
+    KoliSatisi "0..*" --> "1" ModelUretimi
     IModelUretimiDeposu <|.. ModelUretimiDeposu
     IKoliSatisiDeposu <|.. KoliSatisiDeposu
+    IModelUretimiDeposu <|.. MySqlModelUretimiDeposu
+    IKoliSatisiDeposu <|.. MySqlKoliSatisiDeposu
+    MySqlModelUretimiDeposu --> MySqlBaglantisi
+    MySqlKoliSatisiDeposu --> MySqlBaglantisi
+    MySqlKoliSatisiDeposu --> IModelUretimiDeposu
     ModelUretimiDeposu o-- ModelUretimi
     KoliSatisiDeposu o-- KoliSatisi
     ModelUretimiServisi --> IModelUretimiDeposu
@@ -107,4 +141,4 @@ classDiagram
     UretimRaporu o-- KoliSatisi
 ```
 
-Formlar (AnaForm, PlanlamaciFormu, SayaFormu, BantBasiFormu, PaketlemeFormu, DepoFormu, MudurFormu) işlemleri `ModelUretimiServisi` üzerinden yapar; depolara doğrudan erişmez.
+Formlar (BaglantiFormu, AnaForm, PlanlamaciFormu, SayaFormu, BantBasiFormu, PaketlemeFormu, DepoFormu, MudurFormu) işlemleri `ModelUretimiServisi` üzerinden yapar; depolara doğrudan erişmez.

@@ -5,10 +5,11 @@ namespace AyakkabiOtomasyonu
 {
     public partial class AnaForm : Form
     {
-        private readonly ModelUretimiServisi _servis = new ModelUretimiServisi();
+        private readonly ModelUretimiServisi _servis;
 
-        public AnaForm()
+        public AnaForm(ModelUretimiServisi servis)
         {
+            _servis = servis;
             InitializeComponent();
             cmbAsortiFiltre.SelectedIndex = 0;
         }
@@ -31,43 +32,85 @@ namespace AyakkabiOtomasyonu
 
         private void btnPlanlamaci_Click(object? sender, EventArgs e)
         {
-            using PlanlamaciFormu form = new PlanlamaciFormu(_servis);
-            form.ShowDialog(this);
-            TablolariGoster();
+            try
+            {
+                using PlanlamaciFormu form = new PlanlamaciFormu(_servis);
+                form.ShowDialog(this);
+                TablolariGoster();
+            }
+            catch (Exception hata)
+            {
+                lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata);
+            }
         }
 
         private void btnSaya_Click(object? sender, EventArgs e)
         {
-            using SayaFormu form = new SayaFormu(_servis);
-            form.ShowDialog(this);
-            TablolariGoster();
+            try
+            {
+                using SayaFormu form = new SayaFormu(_servis);
+                form.ShowDialog(this);
+                TablolariGoster();
+            }
+            catch (Exception hata)
+            {
+                lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata);
+            }
         }
 
         private void btnBantBasi_Click(object? sender, EventArgs e)
         {
-            using BantBasiFormu form = new BantBasiFormu(_servis);
-            form.ShowDialog(this);
-            TablolariGoster();
+            try
+            {
+                using BantBasiFormu form = new BantBasiFormu(_servis);
+                form.ShowDialog(this);
+                TablolariGoster();
+            }
+            catch (Exception hata)
+            {
+                lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata);
+            }
         }
 
         private void btnPaketleme_Click(object? sender, EventArgs e)
         {
-            using PaketlemeFormu form = new PaketlemeFormu(_servis);
-            form.ShowDialog(this);
-            TablolariGoster();
+            try
+            {
+                using PaketlemeFormu form = new PaketlemeFormu(_servis);
+                form.ShowDialog(this);
+                TablolariGoster();
+            }
+            catch (Exception hata)
+            {
+                lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata);
+            }
         }
 
         private void btnDepo_Click(object? sender, EventArgs e)
         {
-            using DepoFormu form = new DepoFormu(_servis);
-            form.ShowDialog(this);
-            TablolariGoster();
+            try
+            {
+                using DepoFormu form = new DepoFormu(_servis);
+                form.ShowDialog(this);
+                TablolariGoster();
+            }
+            catch (Exception hata)
+            {
+                lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata);
+            }
         }
 
         private void btnMudur_Click(object? sender, EventArgs e)
         {
-            using MudurFormu form = new MudurFormu(_servis);
-            form.ShowDialog(this);
+            try
+            {
+                using MudurFormu form = new MudurFormu(_servis);
+                form.ShowDialog(this);
+            }
+            catch (Exception hata)
+            {
+                lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata);
+            }
         }
 
         private void TablolariGoster()
@@ -81,12 +124,22 @@ namespace AyakkabiOtomasyonu
             string asortiAdi = cmbAsortiFiltre.SelectedIndex > 0 ? cmbAsortiFiltre.Text : "";
 
             dgvUretim.Rows.Clear();
-            foreach (ModelUretimi uretim in _servis.Ara(txtArama.Text, asortiAdi))
+
+            try
             {
-                dgvUretim.Rows.Add(uretim.TamAd, uretim.Asorti.Ad, uretim.SayaMalzemesiCift,
-                    uretim.BekleyenSaya, uretim.BantBasindaBekleyenCift, uretim.BanttakiCift,
-                    uretim.KapatilanKoli + " koli (" + uretim.KoliyeGirenCift + " çift)",
-                    uretim.DepodakiKoli + " koli", uretim.SatilanKoli + " koli");
+                foreach (ModelUretimi uretim in _servis.Ara(txtArama.Text, asortiAdi))
+                {
+                    dgvUretim.Rows.Add(uretim.TamAd, uretim.Asorti.Ad, uretim.SayaMalzemesiCift,
+                        uretim.BekleyenSaya, uretim.BantBasindaBekleyenCift, uretim.BanttakiCift,
+                        uretim.KapatilanKoli + " koli (" + uretim.KoliyeGirenCift + " çift)",
+                        uretim.DepodakiKoli + " koli", uretim.SatilanKoli + " koli");
+                }
+
+                lblMesaj.Text = "";
+            }
+            catch (Exception hata)
+            {
+                lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata);
             }
         }
 
