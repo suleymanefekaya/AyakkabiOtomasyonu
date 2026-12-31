@@ -22,7 +22,7 @@ Senaryolar: [docs/senaryolar.md](docs/senaryolar.md)
 
 - C# / .NET 10, Windows Forms
 - Visual Studio 2026
-- Veri tabanı: bölümün SQL sunucusu (bağlantı bilgileri derste paylaşılacak; o zamana kadar veriler bellekte tutuluyor)
+- Veri tabanı: bölümün MySQL 8.0 sunucusu, MySqlConnector 2.6.1
 
 ## Çözümün yapısı
 
@@ -41,6 +41,10 @@ GitHub Projects pano bağlantısı: (eklenecek)
 
 1. `AyakkabiOtomasyonu.slnx` dosyasını Visual Studio 2026 ile açın.
 2. Başlangıç projesi olarak `AyakkabiOtomasyonu` seçili olsun.
-3. F5 ile çalıştırın.
+3. Okul dışındaysanız üniversitenin VPN bağlantısını açın.
+4. phpMyAdmin veya MySQL Workbench'te kendi veri tabanınızı seçip `database/01_Kurulum.sql` dosyasını çalıştırın.
+5. F5 ile çalıştırın. Açılan ekrana sunucu, port, veri tabanı, kullanıcı adı ve parolayı girip Bağlan'a basın.
 
-Veri tabanı kurulumu ve örnek ayar dosyası, bağlantı bilgileri paylaşıldıktan sonra eklenecek.
+Bağlantı bilgileri ve parola hiçbir dosyaya yazılmaz, her açılışta elle girilir. Kayıtları veri tabanında görmek için `database/02_Kontrol.sql` kullanılır.
+
+Bağlanmadan dene seçeneğinde kayıtlar bellekte tutulur ve program kapanınca silinir.

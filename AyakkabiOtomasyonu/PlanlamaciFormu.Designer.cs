@@ -38,6 +38,7 @@
             lblModelAdi.TabIndex = 8;
             lblModelAdi.Text = "Model";
             txtModelAdi.Location = new Point(120, 23);
+            txtModelAdi.MaxLength = 100;
             txtModelAdi.Name = "txtModelAdi";
             txtModelAdi.Size = new Size(280, 27);
             txtModelAdi.TabIndex = 0;

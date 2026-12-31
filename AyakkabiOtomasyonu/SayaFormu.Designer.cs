@@ -1,4 +1,4 @@
-namespace AyakkabiOtomasyonu
+﻿namespace AyakkabiOtomasyonu
 {
     partial class SayaFormu
     {
@@ -23,6 +23,7 @@ namespace AyakkabiOtomasyonu
             lblCift = new Label();
             txtCift = new TextBox();
             btnBantBasinaVer = new Button();
+            btnGeriAl = new Button();
             lblMesaj = new Label();
             SuspendLayout();
             lblUretim.AutoSize = true;
@@ -59,20 +60,28 @@ namespace AyakkabiOtomasyonu
             btnBantBasinaVer.Text = "Bant başına ver";
             btnBantBasinaVer.UseVisualStyleBackColor = true;
             btnBantBasinaVer.Click += btnBantBasinaVer_Click;
-            lblMesaj.Location = new Point(23, 183);
+            btnGeriAl.Location = new Point(245, 168);
+            btnGeriAl.Name = "btnGeriAl";
+            btnGeriAl.Size = new Size(175, 40);
+            btnGeriAl.TabIndex = 7;
+            btnGeriAl.Text = "Geri al";
+            btnGeriAl.UseVisualStyleBackColor = true;
+            btnGeriAl.Click += btnGeriAl_Click;
+            lblMesaj.Location = new Point(23, 223);
             lblMesaj.Name = "lblMesaj";
-            lblMesaj.Size = new Size(397, 45);
+            lblMesaj.Size = new Size(397, 70);
             lblMesaj.TabIndex = 6;
             lblMesaj.Text = "Modeli seçip sayıyı girin.";
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(444, 243);
+            ClientSize = new Size(444, 308);
             Controls.Add(lblUretim);
             Controls.Add(cmbUretim);
             Controls.Add(lblDurum);
             Controls.Add(lblCift);
             Controls.Add(txtCift);
             Controls.Add(btnBantBasinaVer);
+            Controls.Add(btnGeriAl);
             Controls.Add(lblMesaj);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -91,6 +100,7 @@ namespace AyakkabiOtomasyonu
         private Label lblCift;
         private TextBox txtCift;
         private Button btnBantBasinaVer;
+        private Button btnGeriAl;
         private Label lblMesaj;
     }
 }

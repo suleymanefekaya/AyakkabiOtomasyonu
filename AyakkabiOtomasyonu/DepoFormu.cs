@@ -13,11 +13,7 @@ namespace AyakkabiOtomasyonu
             _servis = servis;
 
             cmbUretim.DisplayMember = nameof(ModelUretimi.TamAd);
-            foreach (ModelUretimi uretim in _servis.Listele())
-            {
-                cmbUretim.Items.Add(uretim);
-            }
-
+            UretimleriGoster(0);
             SatislariGoster();
         }
 
@@ -43,16 +39,78 @@ namespace AyakkabiOtomasyonu
                 return;
             }
 
-            if (!_servis.KoliSat(secili, musteriAdi, koliSayisi))
+            try
             {
-                lblMesaj.Text = "Depoda bu kadar koli yok.";
+                if (!_servis.KoliSat(secili, musteriAdi, koliSayisi))
+                {
+                    lblMesaj.Text = "Depoda bu kadar koli yok.";
+                    return;
+                }
+
+                txtKoliSayisi.Clear();
+                lblMesaj.Text = musteriAdi + " müşterisine " + koliSayisi + " koli satıldı.";
+                DurumuGoster();
+                SatislariGoster();
+            }
+            catch (Exception hata)
+            {
+                HatayiGoster(hata);
+            }
+        }
+
+        private void btnSatisIptal_Click(object? sender, EventArgs e)
+        {
+            if (dgvSatislar.SelectedRows.Count == 0 || dgvSatislar.SelectedRows[0].Tag is not KoliSatisi satis)
+            {
+                lblMesaj.Text = "İptal edilecek satışı listeden seçin.";
                 return;
             }
 
-            txtKoliSayisi.Clear();
-            lblMesaj.Text = musteriAdi + " müşterisine " + koliSayisi + " koli satıldı.";
-            DurumuGoster();
-            SatislariGoster();
+            DialogResult cevap = MessageBox.Show(this,
+                satis.MusteriAdi + " müşterisine yapılan " + satis.KoliSayisi + " kolilik " + satis.Uretim.TamAd + " satışı iptal edilsin mi?",
+                "Satış iptali", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+            if (cevap != DialogResult.Yes)
+            {
+                lblMesaj.Text = "Satış silinmedi.";
+                return;
+            }
+
+            try
+            {
+                if (!_servis.SatisIptal(satis))
+                {
+                    lblMesaj.Text = "Satış iptal edilemedi.";
+                    return;
+                }
+
+                UretimleriGoster(satis.Uretim.Id);
+                SatislariGoster();
+                lblMesaj.Text = "Satış iptal edildi, " + satis.KoliSayisi + " koli depoya döndü.";
+            }
+            catch (Exception hata)
+            {
+                HatayiGoster(hata);
+            }
+        }
+
+        private void UretimleriGoster(int secilecekId)
+        {
+            cmbUretim.Items.Clear();
+            foreach (ModelUretimi uretim in _servis.Listele())
+            {
+                cmbUretim.Items.Add(uretim);
+
+                if (uretim.Id == secilecekId)
+                    cmbUretim.SelectedItem = uretim;
+            }
+        }
+
+        private void HatayiGoster(Exception hata)
+        {
+            cmbUretim.Items.Clear();
+            dgvSatislar.Rows.Clear();
+            lblDurum.Text = "Seçili model yok.";
+            lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata) + " Formu kapatıp yeniden açın, son durumu kontrol edin.";
         }
 
         private void cmbUretim_SelectedIndexChanged(object? sender, EventArgs e)
@@ -73,8 +131,9 @@ namespace AyakkabiOtomasyonu
             dgvSatislar.Rows.Clear();
             foreach (KoliSatisi satis in _servis.SatislariAl())
             {
-                dgvSatislar.Rows.Add(satis.Tarih, satis.MusteriAdi,
+                int satir = dgvSatislar.Rows.Add(satis.Tarih, satis.MusteriAdi,
                     satis.Uretim.TamAd, satis.KoliSayisi, satis.CiftSayisi);
+                dgvSatislar.Rows[satir].Tag = satis;
             }
         }
     }

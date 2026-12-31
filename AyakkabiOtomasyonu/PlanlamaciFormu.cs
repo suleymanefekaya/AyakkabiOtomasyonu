@@ -1,4 +1,4 @@
-using AyakkabiOtomasyonu.BLL;
+﻿using AyakkabiOtomasyonu.BLL;
 using AyakkabiOtomasyonu.Entities;
 
 namespace AyakkabiOtomasyonu
@@ -46,15 +46,50 @@ namespace AyakkabiOtomasyonu
                 return;
             }
 
-            ModelUretimi uretim = new ModelUretimi(modelAdi, asorti, sayaCift);
-            if (!_servis.ModelEkle(uretim))
+            try
             {
-                lblMesaj.Text = "Bu model zaten kayıtlı: " + uretim.TamAd;
+                ModelUretimi uretim = new ModelUretimi(modelAdi, asorti, sayaCift);
+                if (!_servis.ModelEkle(uretim))
+                {
+                    UstuneEkle(uretim.TamAd, sayaCift);
+                    return;
+                }
+
+                ModelleriGoster(uretim);
+                lblMesaj.Text = "Saya malzemesi kaydedildi.";
+            }
+            catch (Exception hata)
+            {
+                HatayiGoster(hata);
+            }
+        }
+
+        private void UstuneEkle(string tamAd, int sayaCift)
+        {
+            ModelUretimi? kayitli = _servis.ModelBul(tamAd);
+            if (kayitli == null)
+            {
+                lblMesaj.Text = "Bu model zaten kayıtlı: " + tamAd;
                 return;
             }
 
-            ModelleriGoster(uretim);
-            lblMesaj.Text = "Saya malzemesi kaydedildi.";
+            DialogResult cevap = MessageBox.Show(this,
+                kayitli.TamAd + " zaten kayıtlı (" + kayitli.SayaMalzemesiCift + " çift). Üstüne " + sayaCift + " çift eklensin mi?",
+                "Üstüne ekle", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+            if (cevap != DialogResult.Yes)
+            {
+                lblMesaj.Text = "Ekleme yapılmadı.";
+                return;
+            }
+
+            if (!_servis.SayaEkle(kayitli, sayaCift))
+            {
+                lblMesaj.Text = "Bu kadar çift eklenemez.";
+                return;
+            }
+
+            ModelleriGoster(kayitli);
+            lblMesaj.Text = sayaCift + " çift eklendi. Toplam: " + kayitli.SayaMalzemesiCift + " çift.";
         }
 
         private void btnDuzelt_Click(object? sender, EventArgs e)
@@ -85,16 +120,23 @@ namespace AyakkabiOtomasyonu
                 return;
             }
 
-            if (!_servis.ModelDuzelt(secili, modelAdi, asorti, sayaCift))
+            try
             {
-                lblMesaj.Text = secili.UretimBasladi
-                    ? "Üretim başladı. Model ve asorti değişmez, saya çifti en az " + secili.BantBasinaVerilenCift + " olmalı."
-                    : "Bu model zaten kayıtlı.";
-                return;
-            }
+                if (!_servis.ModelDuzelt(secili, modelAdi, asorti, sayaCift))
+                {
+                    lblMesaj.Text = secili.UretimBasladi
+                        ? "Üretim başladı. Model ve asorti değişmez, saya çifti en az " + secili.BantBasinaVerilenCift + " olmalı."
+                        : "Bu model zaten kayıtlı.";
+                    return;
+                }
 
-            ModelleriGoster(secili);
-            lblMesaj.Text = "Kayıt düzeltildi.";
+                ModelleriGoster(secili);
+                lblMesaj.Text = "Kayıt düzeltildi.";
+            }
+            catch (Exception hata)
+            {
+                HatayiGoster(hata);
+            }
         }
 
         private void btnSil_Click(object? sender, EventArgs e)
@@ -105,14 +147,36 @@ namespace AyakkabiOtomasyonu
                 return;
             }
 
-            if (!_servis.ModelSil(secili))
+            if (secili.UretimBasladi)
             {
-                lblMesaj.Text = "Üretimi başlayan model silinemez.";
+                lblMesaj.Text = "Üretimi başlayan model silinemez. Önce satışı iptal edin, sonra koli, bant ve saya girişlerini geri alın.";
                 return;
             }
 
-            ModelleriGoster(null);
-            lblMesaj.Text = "Kayıt silindi.";
+            DialogResult cevap = MessageBox.Show(this, secili.TamAd + " kaydı kalıcı olarak silinsin mi?",
+                "Silme onayı", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+            if (cevap != DialogResult.Yes)
+            {
+                lblMesaj.Text = "Silme iptal edildi.";
+                return;
+            }
+
+            try
+            {
+                _servis.ModelSil(secili);
+                ModelleriGoster(null);
+                lblMesaj.Text = "Kayıt silindi.";
+            }
+            catch (Exception hata)
+            {
+                HatayiGoster(hata);
+            }
+        }
+
+        private void HatayiGoster(Exception hata)
+        {
+            lstModeller.Items.Clear();
+            lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata) + " Formu kapatıp yeniden açın, son durumu kontrol edin.";
         }
 
         private void lstModeller_SelectedIndexChanged(object? sender, EventArgs e)
@@ -148,9 +212,10 @@ namespace AyakkabiOtomasyonu
             foreach (ModelUretimi uretim in _servis.Listele())
             {
                 lstModeller.Items.Add(uretim);
-            }
 
-            lstModeller.SelectedItem = secilecek;
+                if (secilecek != null && uretim.Id == secilecek.Id)
+                    lstModeller.SelectedItem = uretim;
+            }
         }
     }
 }

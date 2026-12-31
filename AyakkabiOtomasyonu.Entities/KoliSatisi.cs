@@ -2,6 +2,7 @@
 {
     public class KoliSatisi
     {
+        public int Id { get; private set; }
         public ModelUretimi Uretim { get; }
         public string MusteriAdi { get; }
         public int KoliSayisi { get; }
@@ -16,6 +17,11 @@
         }
 
         public KoliSatisi(ModelUretimi uretim, string musteriAdi, int koliSayisi)
+            : this(uretim, musteriAdi, koliSayisi, DateTime.Now)
+        {
+        }
+
+        public KoliSatisi(ModelUretimi uretim, string musteriAdi, int koliSayisi, DateTime tarih)
         {
             if (string.IsNullOrWhiteSpace(musteriAdi))
             {
@@ -32,7 +38,12 @@
             Uretim = uretim;
             MusteriAdi = musteriAdi.Trim();
             KoliSayisi = koliSayisi;
-            Tarih = DateTime.Now;
+            Tarih = tarih;
+        }
+
+        public void KayitBilgisiVer(int id)
+        {
+            Id = id;
         }
     }
 }

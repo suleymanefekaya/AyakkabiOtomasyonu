@@ -1,6 +1,6 @@
 # Senaryolar
 
-Senaryolar sırayla uygulanır; her biri bir öncekinin bıraktığı yerden devam eder. Program boş açılır.
+Senaryolar sırayla uygulanır; her biri bir öncekinin bıraktığı yerden devam eder. Boş tablolarla ya da Bağlanmadan dene seçeneğiyle başlanır. Aşağıdaki sonuçlar Bağlanmadan dene seçeneğiyle alınmıştır.
 
 | No | Senaryo | Tür | Sonuç |
 |---|---|---|---|
@@ -8,11 +8,14 @@ Senaryolar sırayla uygulanır; her biri bir öncekinin bıraktığı yerden dev
 | 2 | Bekleyen sayadan fazlasını verme | Başarısız giriş | Reddedildi |
 | 3 | Bantta olandan fazla koli kapatma | Başarısız giriş | Reddedildi |
 | 4 | Depoda olandan fazla koli satma | Başarısız giriş | Reddedildi |
-| 5 | Aynı modeli ikinci kez kaydetme | Başarısız giriş | Reddedildi |
+| 5 | Aynı modeli ikinci kez kaydetme | Onay istenir | Geçti |
 | 6 | Üretimi başlayan modeli silme | Başarısız giriş | Reddedildi |
 | 7 | Üretimi başlamayan modeli düzeltme | Başarılı | Geçti |
 | 8 | Model arama | Başarılı | Geçti |
 | 9 | Üretim raporunu kaydetme | Başarılı | Geçti |
+| 10 | Kayıtlı modelin üstüne çift ekleme | Başarılı | Geçti |
+| 11 | Depoda olandan fazla koliyi geri açma | Başarısız giriş | Reddedildi |
+| 12 | Bütün girişleri geri alıp modeli silme | Başarılı | Geçti |
 
 ## 1. Sayadan satışa ana akış
 
@@ -45,13 +48,14 @@ Senaryolar sırayla uygulanır; her biri bir öncekinin bıraktığı yerden dev
 ## 5. Aynı modeli ikinci kez kaydetme
 
 - **Giriş:** Planlamacı formunda NIZE AIRFRY, Garson, 200 çift.
-- **Mesaj:** "Bu model zaten kayıtlı: NIZE AIRFRY 2"
-- **Durum:** Listede tek kayıt kalır.
+- **Soru:** Üstüne 200 çift eklensin mi? Hayır seçilir.
+- **Mesaj:** "Ekleme yapılmadı."
+- **Durum:** Listede tek kayıt kalır, saya malzemesi 480 çift olarak kalır.
 
 ## 6. Üretimi başlayan modeli silme
 
 - **Giriş:** Planlamacı formunda Nize Airfry 2 seçilip Sil'e basılır.
-- **Mesaj:** "Üretimi başlayan model silinemez."
+- **Mesaj:** "Üretimi başlayan model silinemez. Önce satışı iptal edin, sonra koli, bant ve saya girişlerini geri alın."
 - **Durum:** Kayıt listede kalır.
 
 ## 7. Üretimi başlamayan modeli düzeltme
@@ -70,3 +74,25 @@ Senaryolar sırayla uygulanır; her biri bir öncekinin bıraktığı yerden dev
 - **Giriş:** Üretim Müdürü formunda Raporu kaydet'e basılır, dosya yeri seçilir.
 - **Mesaj:** "Rapor kaydedildi."
 - **Durum:** Metin dosyasında toplam 720 çift saya, 8 koli kapatılan, 3 koli depoda, 5 koli satılan yazar.
+
+## 10. Kayıtlı modelin üstüne çift ekleme
+
+- **Giriş:** Planlamacı formunda Nize Airfry, Garson, 120 çift girilip Ekle'ye basılır, soruya Evet denir.
+- **Mesaj:** "120 çift eklendi. Toplam: 600 çift."
+- **Durum:** Bekleyen saya 480 çift olur.
+
+## 11. Depoda olandan fazla koliyi geri açma
+
+- **Giriş:** Paketleme formunda 4 yazılıp Geri al'a basılır (depoda 3 koli).
+- **Mesaj:** "Yalnızca depodaki koli geri açılabilir: 3 koli."
+- **Durum:** Depoda 3 koli kalır.
+
+## 12. Bütün girişleri geri alıp modeli silme
+
+| Adım | Form | Giriş | Beklenen sonuç |
+|---|---|---|---|
+| 1 | Depo | Satış seçilir, iptal edilir | Depoda 8, satılan 0 koli |
+| 2 | Paketleme | 8 koli, Geri al | Bantta 120 çift |
+| 3 | Bant Başı | 120 çift, Geri al | Bant başında 120 çift |
+| 4 | Saya Tarafı | 120 çift, Geri al | Bekleyen saya 600 çift |
+| 5 | Planlamacı | Sil, Evet | Kayıt silinir |

@@ -25,6 +25,7 @@
             lblKoliSayisi = new Label();
             txtKoliSayisi = new TextBox();
             btnKoliSat = new Button();
+            btnSatisIptal = new Button();
             lblMesaj = new Label();
             lblSatislar = new Label();
             dgvSatislar = new DataGridView();
@@ -59,6 +60,7 @@
             lblMusteri.TabIndex = 7;
             lblMusteri.Text = "Müşteri";
             txtMusteri.Location = new Point(120, 103);
+            txtMusteri.MaxLength = 100;
             txtMusteri.Name = "txtMusteri";
             txtMusteri.Size = new Size(300, 27);
             txtMusteri.TabIndex = 1;
@@ -79,13 +81,20 @@
             btnKoliSat.Text = "Koli sat";
             btnKoliSat.UseVisualStyleBackColor = true;
             btnKoliSat.Click += btnKoliSat_Click;
+            btnSatisIptal.Location = new Point(420, 240);
+            btnSatisIptal.Name = "btnSatisIptal";
+            btnSatisIptal.Size = new Size(200, 32);
+            btnSatisIptal.TabIndex = 11;
+            btnSatisIptal.Text = "Seçili satışı iptal et";
+            btnSatisIptal.UseVisualStyleBackColor = true;
+            btnSatisIptal.Click += btnSatisIptal_Click;
             lblMesaj.Location = new Point(23, 197);
             lblMesaj.Name = "lblMesaj";
-            lblMesaj.Size = new Size(597, 24);
+            lblMesaj.Size = new Size(597, 42);
             lblMesaj.TabIndex = 9;
             lblMesaj.Text = "Modeli seçin, müşteriyi ve koli sayısını girin.";
             lblSatislar.AutoSize = true;
-            lblSatislar.Location = new Point(23, 235);
+            lblSatislar.Location = new Point(23, 250);
             lblSatislar.Name = "lblSatislar";
             lblSatislar.Size = new Size(57, 20);
             lblSatislar.TabIndex = 10;
@@ -95,10 +104,12 @@
             dgvSatislar.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSatislar.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvSatislar.Columns.AddRange(new DataGridViewColumn[] { colTarih, colMusteri, colModel, colKoli, colCift });
-            dgvSatislar.Location = new Point(23, 262);
+            dgvSatislar.Location = new Point(23, 277);
+            dgvSatislar.MultiSelect = false;
             dgvSatislar.Name = "dgvSatislar";
             dgvSatislar.ReadOnly = true;
             dgvSatislar.RowHeadersVisible = false;
+            dgvSatislar.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvSatislar.Size = new Size(597, 180);
             dgvSatislar.TabIndex = 4;
             colTarih.FillWeight = 130F;
@@ -123,7 +134,7 @@
             colCift.ReadOnly = true;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(643, 463);
+            ClientSize = new Size(643, 478);
             Controls.Add(lblUretim);
             Controls.Add(cmbUretim);
             Controls.Add(lblDurum);
@@ -132,6 +143,7 @@
             Controls.Add(lblKoliSayisi);
             Controls.Add(txtKoliSayisi);
             Controls.Add(btnKoliSat);
+            Controls.Add(btnSatisIptal);
             Controls.Add(lblMesaj);
             Controls.Add(lblSatislar);
             Controls.Add(dgvSatislar);
@@ -155,6 +167,7 @@
         private Label lblKoliSayisi;
         private TextBox txtKoliSayisi;
         private Button btnKoliSat;
+        private Button btnSatisIptal;
         private Label lblMesaj;
         private Label lblSatislar;
         private DataGridView dgvSatislar;

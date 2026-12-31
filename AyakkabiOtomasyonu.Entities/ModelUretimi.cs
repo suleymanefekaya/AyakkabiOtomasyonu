@@ -1,7 +1,9 @@
-namespace AyakkabiOtomasyonu.Entities
+﻿namespace AyakkabiOtomasyonu.Entities
 {
     public class ModelUretimi
     {
+        public int Id { get; private set; }
+        public int Surum { get; private set; }
         public string ModelAdi { get; private set; }
         public Asorti Asorti { get; private set; }
         public int SayaMalzemesiCift { get; private set; }
@@ -98,6 +100,22 @@ namespace AyakkabiOtomasyonu.Entities
             SatilanKoli = 0;
         }
 
+        public ModelUretimi(string modelAdi, Asorti asorti, int sayaMalzemesiCift,
+            int bantBasinaVerilenCift, int bandaGonderilenCift, int koliyeGirenCift, int satilanKoli)
+            : this(modelAdi, asorti, sayaMalzemesiCift)
+        {
+            BantBasinaVerilenCift = bantBasinaVerilenCift;
+            BandaGonderilenCift = bandaGonderilenCift;
+            KoliyeGirenCift = koliyeGirenCift;
+            SatilanKoli = satilanKoli;
+        }
+
+        public void KayitBilgisiVer(int id, int surum)
+        {
+            Id = id;
+            Surum = surum;
+        }
+
         public bool Duzelt(string modelAdi, Asorti asorti, int sayaMalzemesiCift)
         {
             if (string.IsNullOrWhiteSpace(modelAdi) || sayaMalzemesiCift <= 0)
@@ -112,6 +130,66 @@ namespace AyakkabiOtomasyonu.Entities
             ModelAdi = modelAdi.Trim();
             Asorti = asorti;
             SayaMalzemesiCift = sayaMalzemesiCift;
+            return true;
+        }
+
+        public bool SayaEkle(int cift)
+        {
+            if (cift <= 0)
+                return false;
+
+            if (cift > int.MaxValue - SayaMalzemesiCift)
+                return false;
+
+            SayaMalzemesiCift = SayaMalzemesiCift + cift;
+            return true;
+        }
+
+        public bool SayayiGeriAl(int cift)
+        {
+            if (cift <= 0)
+                return false;
+
+            if (cift > BantBasindaBekleyenCift)
+                return false;
+
+            BantBasinaVerilenCift = BantBasinaVerilenCift - cift;
+            return true;
+        }
+
+        public bool BanttanGeriAl(int cift)
+        {
+            if (cift <= 0)
+                return false;
+
+            if (cift > BanttakiCift)
+                return false;
+
+            BandaGonderilenCift = BandaGonderilenCift - cift;
+            return true;
+        }
+
+        public bool KoliGeriAc(int koliSayisi)
+        {
+            if (koliSayisi <= 0)
+                return false;
+
+            if (koliSayisi > DepodakiKoli)
+                return false;
+
+            KoliyeGirenCift = KoliyeGirenCift - koliSayisi * KoliBasinaCift;
+            return true;
+        }
+
+        public bool SatisiGeriAl(int koliSayisi)
+        {
+            if (koliSayisi <= 0)
+                return false;
+
+            if (koliSayisi > SatilanKoli)
+                return false;
+
+            SatilanKoli = SatilanKoli - koliSayisi;
             return true;
         }
 

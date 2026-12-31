@@ -49,30 +49,44 @@ Ardından depocu bir müşteriye 5 koli satarsa depoda 3 koli kalır.
 
 | Sınıf | Açıklama |
 |---|---|
-| ModelUretimi | Model adı, asorti, saya malzemesi çifti; Duzelt / BantBasinaVer / BandaGonder / KoliKapat / KoliSat; tam ad, bekleyen saya, bant başında bekleyen çift, banttaki çift, kapatılan, depodaki ve satılan koli |
+| ModelUretimi | Model adı, asorti, saya malzemesi çifti; Duzelt / SayaEkle / BantBasinaVer / BandaGonder / KoliKapat / KoliSat ve geri alma metotları; tam ad, bekleyen saya, bant başında bekleyen çift, banttaki çift, kapatılan, depodaki ve satılan koli |
 | Asorti (soyut) | Asortinin adı; NumaraDagilimi (abstract), TamAdOlustur (virtual) |
 | GarsonAsorti : Asorti | Garson dağılımı; model adının sonuna "2" ekler |
 | MerdaneAsorti : Asorti | Merdane dağılımı; model adını değiştirmez |
 | KoliSatisi | Bir satış: model, müşteri adı, koli sayısı, tarih |
 | IslemKaydi | İşlem geçmişinin bir satırı: model, işlem, miktar |
 | UretimRaporu | Bütün modellerin toplamları; RaporSatirlari |
-| IModelUretimiDeposu (arayüz) | Ekle, Sil, Listele |
-| ModelUretimiDeposu : IModelUretimiDeposu | Kayıtları bellekte tutar |
-| IKoliSatisiDeposu (arayüz) | Ekle, Listele |
-| KoliSatisiDeposu : IKoliSatisiDeposu | Satışları bellekte tutar |
+| IModelUretimiDeposu (arayüz) | Ekle, Guncelle, Sil, Listele |
+| ModelUretimiDeposu : IModelUretimiDeposu | Kayıtları bellekte tutar (Bağlanmadan dene) |
+| MySqlModelUretimiDeposu : IModelUretimiDeposu | Kayıtları MySQL'de tutar |
+| IKoliSatisiDeposu (arayüz) | Ekle, Sil, Listele |
+| KoliSatisiDeposu : IKoliSatisiDeposu | Satışları bellekte tutar (Bağlanmadan dene) |
+| MySqlKoliSatisiDeposu : IKoliSatisiDeposu | Satışları MySQL'de tutar |
+| MySqlBaglantisi | Bağlantıyı açar, hata kodlarını açıklar |
+| KayitDegistiHatasi : Exception | Kayıt başka bir yerde değiştiyse oluşur |
 | ModelUretimiServisi | Formların çağırdığı işlemler; aynı model kontrolü, arama ve işlem geçmişi |
 
 ## Formlar
 
 | Form | Kim kullanır? | Ne yapar? |
 |---|---|---|
+| BaglantiFormu | Herkes | Veri tabanı bilgilerini alır ve bağlanır |
 | AnaForm | Herkes | Diğer formları açar; üretim durumunu ve işlem geçmişini gösterir; model adına ve asortiye göre arama yapar |
-| PlanlamaciFormu | Planlamacı | Saya malzemesi kaydı ekler, düzeltir, siler |
-| SayaFormu | Saya tarafı | Bant başına verilen çifti girer |
-| BantBasiFormu | Bant başındaki kişi | Banda gönderilen çifti girer |
-| PaketlemeFormu | Paketlemeci | Kapatılan koliyi girer |
-| DepoFormu | Depocu | Müşteriye koli satar; satışları listeler |
+| PlanlamaciFormu | Planlamacı | Saya malzemesi kaydı ekler, kayıtlı modelin üstüne çift ekler, düzeltir, siler |
+| SayaFormu | Saya tarafı | Bant başına verilen çifti girer, geri alır |
+| BantBasiFormu | Bant başındaki kişi | Banda gönderilen çifti girer, geri alır |
+| PaketlemeFormu | Paketlemeci | Kapatılan koliyi girer, geri açar |
+| DepoFormu | Depocu | Müşteriye koli satar; satışları listeler, iptal eder |
 | MudurFormu | Üretim müdürü | Üretim raporunu gösterir, metin dosyasına kaydeder |
+
+## Tablolar
+
+| Tablo | Ne tutar? |
+|---|---|
+| model_uretimi | Her satır bir modelin üretimi. tam_ad benzersizdir. |
+| koli_satisi | Her satır bir satış. uretim_id ile model_uretimi tablosuna bağlıdır; bir modelin birden çok satışı olabilir. |
+
+Bekleyen saya, banttaki çift ve depodaki koli gibi değerler tabloda tutulmaz, hesaplanır. İşlem geçmişi yalnızca program açıkken tutulur.
 
 ## İş kuralları
 
@@ -84,9 +98,12 @@ Ardından depocu bir müşteriye 5 koli satarsa depoda 3 koli kalır.
    Örnek: Bantta 56 çift var. 8 koli (64 çift) kapatma girişi reddedilir. 7 koli (56 çift) kabul edilir.
 4. **Asorti yalnızca Garson veya Merdane olabilir.**
 5. **Girilen sayılar sıfırdan büyük olmalı.**
-6. **Aynı model ve asorti ikinci kez kaydedilemez.** Büyük/küçük harf farkı yeni model sayılmaz.
-7. **Üretimi başlayan model silinemez.** Üretim, ilk çift bant başına verilince başlar.
+6. **Aynı model ve asorti ikinci kez kaydedilemez.** Büyük/küçük harf farkı yeni model sayılmaz. Onay verilirse girilen çift kayıtlı modelin üstüne eklenir.
+7. **Üretimi başlayan model silinemez.** Üretim, ilk çift bant başına verilince başlar. Bütün girişler geri alınırsa model silinebilir.
 8. **Üretimi başlayan modelin adı ve asortisi değiştirilemez; saya çifti, bant başına verilen çiftin altına indirilemez.**
    Örnek: 120 çift bant başına verildi. Saya çiftini 100 yapma girişi reddedilir.
 9. **Depoda olandan fazla koli satılamaz.** Depodaki koli = kapatılan koli - satılan koli.
    Örnek: Depoda 3 koli var. 4 kolilik satış reddedilir.
+10. **Kayıt başka bir yerde değiştiyse eski bilgiyle kaydedilemez.** Tablodaki surum değeri her kayıtta artar, eşleşmezse işlem yapılmaz.
+11. **Yalnızca bir sonraki adıma geçmemiş miktar geri alınabilir.** Geri alma sondan başa yapılır: satış, koli, bant, saya.
+    Örnek: 8 koli kapatıldı, 5'i satıldı. Yalnızca 3 koli geri açılabilir; satış iptal edilirse 8 koli de geri açılabilir.

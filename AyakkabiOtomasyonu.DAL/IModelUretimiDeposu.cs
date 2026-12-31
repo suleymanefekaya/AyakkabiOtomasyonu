@@ -4,7 +4,8 @@ namespace AyakkabiOtomasyonu.DAL
 {
     public interface IModelUretimiDeposu
     {
-        void Ekle(ModelUretimi uretim);
+        bool Ekle(ModelUretimi uretim);
+        void Guncelle(ModelUretimi uretim);
         void Sil(ModelUretimi uretim);
         ModelUretimi[] Listele();
     }

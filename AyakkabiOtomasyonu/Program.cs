@@ -1,4 +1,4 @@
-namespace AyakkabiOtomasyonu
+﻿namespace AyakkabiOtomasyonu
 {
     internal static class Program
     {
@@ -11,7 +11,12 @@ namespace AyakkabiOtomasyonu
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new AnaForm());
+
+            using BaglantiFormu baglantiFormu = new BaglantiFormu();
+            if (baglantiFormu.ShowDialog() != DialogResult.OK)
+                return;
+
+            Application.Run(new AnaForm(baglantiFormu.Servis));
         }
     }
 }
