@@ -16,6 +16,7 @@ Senaryolar sırayla uygulanır; her biri bir öncekinin bıraktığı yerden dev
 | 10 | Kayıtlı modelin üstüne çift ekleme | Başarılı | Geçti |
 | 11 | Depoda olandan fazla koliyi geri açma | Başarısız giriş | Reddedildi |
 | 12 | Bütün girişleri geri alıp modeli silme | Başarılı | Geçti |
+| 13 | Planlamacının fazla girdiği çifti geri alması | Başarılı | Geçti |
 
 ## 1. Sayadan satışa ana akış
 
@@ -96,3 +97,11 @@ Senaryolar sırayla uygulanır; her biri bir öncekinin bıraktığı yerden dev
 | 3 | Bant Başı | 120 çift, Geri al | Bant başında 120 çift |
 | 4 | Saya Tarafı | 120 çift, Geri al | Bekleyen saya 600 çift |
 | 5 | Planlamacı | Sil, Evet | Kayıt silinir |
+
+## 13. Planlamacının fazla girdiği çifti geri alması
+
+Bu senaryo boş kayıtla başlar.
+
+- **Giriş:** Abidas Tren, Merdane, 720 çift eklenir. Model listeden seçilir, 120 yazılıp Geri al'a basılır.
+- **Mesaj:** "120 çift geri alındı. Kalan: 600 çift."
+- **Durum:** Saya malzemesi 600 çift olur.

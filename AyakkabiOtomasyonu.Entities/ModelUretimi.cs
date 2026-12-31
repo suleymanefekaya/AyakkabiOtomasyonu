@@ -145,6 +145,18 @@
             return true;
         }
 
+        public bool SayaEksilt(int cift)
+        {
+            if (cift <= 0)
+                return false;
+
+            if (cift > BekleyenSaya || cift >= SayaMalzemesiCift)
+                return false;
+
+            SayaMalzemesiCift = SayaMalzemesiCift - cift;
+            return true;
+        }
+
         public bool SayayiGeriAl(int cift)
         {
             if (cift <= 0)

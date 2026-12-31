@@ -139,6 +139,40 @@ namespace AyakkabiOtomasyonu
             }
         }
 
+        private void btnGeriAl_Click(object? sender, EventArgs e)
+        {
+            if (lstModeller.SelectedItem is not ModelUretimi secili)
+            {
+                lblMesaj.Text = "Çifti geri alınacak modeli listeden seçin.";
+                return;
+            }
+
+            int cift;
+            if (!int.TryParse(txtSayaCift.Text, out cift) || cift <= 0)
+            {
+                lblMesaj.Text = "Saya çiftine geri alınacak sayıyı girin.";
+                return;
+            }
+
+            try
+            {
+                if (!_servis.SayaEksilt(secili, cift))
+                {
+                    lblMesaj.Text = cift == secili.SayaMalzemesiCift && !secili.UretimBasladi
+                        ? "Çiftin tamamını geri almak için Sil'e basın."
+                        : "Yalnızca bekleyen saya geri alınabilir: " + secili.BekleyenSaya + " çift. Fazlası için önce Saya Tarafı'ndan geri alın.";
+                    return;
+                }
+
+                ModelleriGoster(secili);
+                lblMesaj.Text = cift + " çift geri alındı. Kalan: " + secili.SayaMalzemesiCift + " çift.";
+            }
+            catch (Exception hata)
+            {
+                HatayiGoster(hata);
+            }
+        }
+
         private void btnSil_Click(object? sender, EventArgs e)
         {
             if (lstModeller.SelectedItem is not ModelUretimi secili)

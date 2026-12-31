@@ -143,6 +143,16 @@ namespace AyakkabiOtomasyonu.BLL
             return true;
         }
 
+        public bool SayaEksilt(ModelUretimi uretim, int cift)
+        {
+            if (!uretim.SayaEksilt(cift))
+                return false;
+
+            _depo.Guncelle(uretim);
+            _gecmis.Add(new IslemKaydi(uretim.TamAd, "Saya malzemesi geri alındı", cift + " çift"));
+            return true;
+        }
+
         public bool SayayiGeriAl(ModelUretimi uretim, int cift)
         {
             if (!uretim.SayayiGeriAl(cift))

@@ -72,7 +72,7 @@ Ardından depocu bir müşteriye 5 koli satarsa depoda 3 koli kalır.
 |---|---|---|
 | BaglantiFormu | Herkes | Veri tabanı bilgilerini alır ve bağlanır |
 | AnaForm | Herkes | Diğer formları açar; üretim durumunu ve işlem geçmişini gösterir; model adına ve asortiye göre arama yapar |
-| PlanlamaciFormu | Planlamacı | Saya malzemesi kaydı ekler, kayıtlı modelin üstüne çift ekler, düzeltir, siler |
+| PlanlamaciFormu | Planlamacı | Saya malzemesi kaydı ekler, kayıtlı modelin üstüne çift ekler, çift geri alır, düzeltir, siler |
 | SayaFormu | Saya tarafı | Bant başına verilen çifti girer, geri alır |
 | BantBasiFormu | Bant başındaki kişi | Banda gönderilen çifti girer, geri alır |
 | PaketlemeFormu | Paketlemeci | Kapatılan koliyi girer, geri açar |

@@ -42,6 +42,7 @@ classDiagram
         +BandaGonder(int cift) bool
         +KoliKapat(int koliSayisi) bool
         +KoliSat(int koliSayisi) bool
+        +SayaEksilt(int cift) bool
         +SayayiGeriAl(int cift) bool
         +BanttanGeriAl(int cift) bool
         +KoliGeriAc(int koliSayisi) bool
@@ -109,6 +110,7 @@ classDiagram
         +KoliKapat(ModelUretimi uretim, int koliSayisi) bool
         +KoliSat(ModelUretimi uretim, string musteriAdi, int koliSayisi) bool
         +SayaEkle(ModelUretimi uretim, int cift) bool
+        +SayaEksilt(ModelUretimi uretim, int cift) bool
         +SayayiGeriAl(ModelUretimi uretim, int cift) bool
         +BanttanGeriAl(ModelUretimi uretim, int cift) bool
         +KoliGeriAc(ModelUretimi uretim, int koliSayisi) bool
