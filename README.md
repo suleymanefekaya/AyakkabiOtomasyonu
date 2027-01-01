@@ -35,7 +35,7 @@ Senaryolar: [docs/senaryolar.md](docs/senaryolar.md)
 
 ## Proje panosu
 
-GitHub Projects pano bağlantısı: (eklenecek)
+GitHub Projects panosu: [Ayakkabı Otomasyonu](https://github.com/users/suleymanefekaya/projects/1)
 
 ## Kurulum
 
