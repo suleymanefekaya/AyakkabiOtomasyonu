@@ -22,6 +22,12 @@ namespace AyakkabiOtomasyonu.BLL
             _satisDeposu = new MySqlKoliSatisiDeposu(baglanti, _depo);
         }
 
+        public static BaglantiAyari BaglantiAyariniOku()
+        {
+            BaglantiAyariDeposu ayarDeposu = new BaglantiAyariDeposu();
+            return ayarDeposu.Oku();
+        }
+
         public static string HataAciklamasi(Exception hata)
         {
             return MySqlBaglantisi.HataAciklamasi(hata);

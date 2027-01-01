@@ -63,6 +63,8 @@ Ardından depocu bir müşteriye 5 koli satarsa depoda 3 koli kalır.
 | KoliSatisiDeposu : IKoliSatisiDeposu | Satışları bellekte tutar (Bağlanmadan dene) |
 | MySqlKoliSatisiDeposu : IKoliSatisiDeposu | Satışları MySQL'de tutar |
 | MySqlBaglantisi | Bağlantıyı açar, hata kodlarını açıklar |
+| BaglantiAyari | Sunucu, port, veri tabanı ve kullanıcı adı |
+| BaglantiAyariDeposu | Bağlantı ayarını appsettings.Local.json dosyasından okur |
 | KayitDegistiHatasi : Exception | Kayıt başka bir yerde değiştiyse oluşur |
 | ModelUretimiServisi | Formların çağırdığı işlemler; aynı model kontrolü, arama ve işlem geçmişi |
 
@@ -70,8 +72,8 @@ Ardından depocu bir müşteriye 5 koli satarsa depoda 3 koli kalır.
 
 | Form | Kim kullanır? | Ne yapar? |
 |---|---|---|
-| BaglantiFormu | Herkes | Veri tabanı bilgilerini alır ve bağlanır |
-| AnaForm | Herkes | Diğer formları açar; üretim durumunu ve işlem geçmişini gösterir; model adına ve asortiye göre arama yapar |
+| BaglantiFormu | Herkes | Veri tabanı bilgilerini ayar dosyasından getirir, parolayı alır ve bağlanır |
+| AnaForm | Herkes | Diğer formları kendi penceresinin içinde gösterir; üretim durumunu ve işlem geçmişini gösterir; model adına ve asortiye göre arama yapar |
 | PlanlamaciFormu | Planlamacı | Saya malzemesi kaydı ekler, kayıtlı modelin üstüne çift ekler, çift geri alır, düzeltir, siler |
 | SayaFormu | Saya tarafı | Bant başına verilen çifti girer, geri alır |
 | BantBasiFormu | Bant başındaki kişi | Banda gönderilen çifti girer, geri alır |

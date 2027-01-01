@@ -1,4 +1,5 @@
-using AyakkabiOtomasyonu.BLL;
+﻿using AyakkabiOtomasyonu.BLL;
+using AyakkabiOtomasyonu.Entities;
 
 namespace AyakkabiOtomasyonu
 {
@@ -9,6 +10,28 @@ namespace AyakkabiOtomasyonu
         public BaglantiFormu()
         {
             InitializeComponent();
+            AyariGoster();
+        }
+
+        private void AyariGoster()
+        {
+            try
+            {
+                BaglantiAyari ayar = ModelUretimiServisi.BaglantiAyariniOku();
+                txtSunucu.Text = ayar.Sunucu;
+                txtVeritabani.Text = ayar.Veritabani;
+                txtKullanici.Text = ayar.Kullanici;
+
+                if (ayar.Port >= numPort.Minimum && ayar.Port <= numPort.Maximum)
+                    numPort.Value = ayar.Port;
+
+                if (txtKullanici.Text.Length > 0)
+                    ActiveControl = txtParola;
+            }
+            catch (Exception)
+            {
+                lblMesaj.Text = "Ayar dosyası okunamadı. Bağlantı bilgilerini elle girin.";
+            }
         }
 
         private void btnBaglan_Click(object? sender, EventArgs e)
