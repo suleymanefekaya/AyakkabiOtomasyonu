@@ -210,7 +210,7 @@ namespace AyakkabiOtomasyonu
         private void HatayiGoster(Exception hata)
         {
             lstModeller.Items.Clear();
-            lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata) + " Formu kapatıp yeniden açın, son durumu kontrol edin.";
+            lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata) + " Ekranı yeniden açın, son durumu kontrol edin.";
         }
 
         private void lstModeller_SelectedIndexChanged(object? sender, EventArgs e)

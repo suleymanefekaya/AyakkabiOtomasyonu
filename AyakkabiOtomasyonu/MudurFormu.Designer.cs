@@ -98,7 +98,7 @@
             dgvModeller.Name = "dgvModeller";
             dgvModeller.ReadOnly = true;
             dgvModeller.RowHeadersVisible = false;
-            dgvModeller.Size = new Size(597, 150);
+            dgvModeller.Size = new Size(597, 132);
             dgvModeller.TabIndex = 0;
             colModel.FillWeight = 140F;
             colModel.HeaderText = "Model";
@@ -120,7 +120,7 @@
             colSatilan.HeaderText = "Satılan";
             colSatilan.Name = "colSatilan";
             colSatilan.ReadOnly = true;
-            lblSatislar.Location = new Point(23, 330);
+            lblSatislar.Location = new Point(23, 312);
             lblSatislar.Name = "lblSatislar";
             lblSatislar.Size = new Size(597, 24);
             lblSatislar.TabIndex = 12;
@@ -130,11 +130,11 @@
             dgvSatislar.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSatislar.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvSatislar.Columns.AddRange(new DataGridViewColumn[] { colTarih, colMusteri, colSatisModeli, colKoli });
-            dgvSatislar.Location = new Point(23, 357);
+            dgvSatislar.Location = new Point(23, 339);
             dgvSatislar.Name = "dgvSatislar";
             dgvSatislar.ReadOnly = true;
             dgvSatislar.RowHeadersVisible = false;
-            dgvSatislar.Size = new Size(597, 150);
+            dgvSatislar.Size = new Size(597, 132);
             dgvSatislar.TabIndex = 1;
             colTarih.FillWeight = 130F;
             colTarih.HeaderText = "Tarih";
@@ -152,14 +152,14 @@
             colKoli.HeaderText = "Koli";
             colKoli.Name = "colKoli";
             colKoli.ReadOnly = true;
-            btnKaydet.Location = new Point(445, 522);
+            btnKaydet.Location = new Point(445, 486);
             btnKaydet.Name = "btnKaydet";
             btnKaydet.Size = new Size(175, 40);
             btnKaydet.TabIndex = 2;
             btnKaydet.Text = "Raporu kaydet";
             btnKaydet.UseVisualStyleBackColor = true;
             btnKaydet.Click += btnKaydet_Click;
-            lblMesaj.Location = new Point(23, 532);
+            lblMesaj.Location = new Point(23, 496);
             lblMesaj.Name = "lblMesaj";
             lblMesaj.Size = new Size(405, 24);
             lblMesaj.TabIndex = 13;
@@ -169,7 +169,7 @@
             dlgKaydet.Filter = "Metin dosyası (*.txt)|*.txt";
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(643, 580);
+            ClientSize = new Size(643, 544);
             Controls.Add(lblToplam);
             Controls.Add(lblSaya);
             Controls.Add(lblBekleyen);

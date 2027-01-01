@@ -6,6 +6,7 @@ namespace AyakkabiOtomasyonu
     public partial class AnaForm : Form
     {
         private readonly ModelUretimiServisi _servis;
+        private Form? _acikEkran;
 
         public AnaForm(ModelUretimiServisi servis)
         {
@@ -34,12 +35,11 @@ namespace AyakkabiOtomasyonu
         {
             try
             {
-                using PlanlamaciFormu form = new PlanlamaciFormu(_servis);
-                form.ShowDialog(this);
-                TablolariGoster();
+                EkraniGoster(new PlanlamaciFormu(_servis));
             }
             catch (Exception hata)
             {
+                EkraniKapat();
                 lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata);
             }
         }
@@ -48,12 +48,11 @@ namespace AyakkabiOtomasyonu
         {
             try
             {
-                using SayaFormu form = new SayaFormu(_servis);
-                form.ShowDialog(this);
-                TablolariGoster();
+                EkraniGoster(new SayaFormu(_servis));
             }
             catch (Exception hata)
             {
+                EkraniKapat();
                 lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata);
             }
         }
@@ -62,12 +61,11 @@ namespace AyakkabiOtomasyonu
         {
             try
             {
-                using BantBasiFormu form = new BantBasiFormu(_servis);
-                form.ShowDialog(this);
-                TablolariGoster();
+                EkraniGoster(new BantBasiFormu(_servis));
             }
             catch (Exception hata)
             {
+                EkraniKapat();
                 lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata);
             }
         }
@@ -76,12 +74,11 @@ namespace AyakkabiOtomasyonu
         {
             try
             {
-                using PaketlemeFormu form = new PaketlemeFormu(_servis);
-                form.ShowDialog(this);
-                TablolariGoster();
+                EkraniGoster(new PaketlemeFormu(_servis));
             }
             catch (Exception hata)
             {
+                EkraniKapat();
                 lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata);
             }
         }
@@ -90,12 +87,11 @@ namespace AyakkabiOtomasyonu
         {
             try
             {
-                using DepoFormu form = new DepoFormu(_servis);
-                form.ShowDialog(this);
-                TablolariGoster();
+                EkraniGoster(new DepoFormu(_servis));
             }
             catch (Exception hata)
             {
+                EkraniKapat();
                 lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata);
             }
         }
@@ -104,12 +100,46 @@ namespace AyakkabiOtomasyonu
         {
             try
             {
-                using MudurFormu form = new MudurFormu(_servis);
-                form.ShowDialog(this);
+                EkraniGoster(new MudurFormu(_servis));
             }
             catch (Exception hata)
             {
+                EkraniKapat();
                 lblMesaj.Text = ModelUretimiServisi.HataAciklamasi(hata);
+            }
+        }
+
+        private void btnAnaEkran_Click(object? sender, EventArgs e)
+        {
+            EkraniKapat();
+            TablolariGoster();
+        }
+
+        private void EkraniGoster(Form ekran)
+        {
+            EkraniKapat();
+
+            ekran.TopLevel = false;
+            ekran.FormBorderStyle = FormBorderStyle.None;
+            ekran.Location = new Point(0, lblEkran.Bottom);
+            pnlIcerik.Controls.Add(ekran);
+
+            lblEkran.Text = ekran.Text;
+            pnlAna.Visible = false;
+            pnlIcerik.Visible = true;
+            ekran.Show();
+            _acikEkran = ekran;
+        }
+
+        private void EkraniKapat()
+        {
+            pnlIcerik.Visible = false;
+            pnlAna.Visible = true;
+
+            if (_acikEkran != null)
+            {
+                _acikEkran.Close();
+                _acikEkran = null;
             }
         }
 
