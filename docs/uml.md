@@ -93,6 +93,15 @@ classDiagram
     class KoliSatisiDeposu
     class MySqlModelUretimiDeposu
     class MySqlKoliSatisiDeposu
+    class BaglantiAyari {
+        +string Sunucu
+        +int Port
+        +string Veritabani
+        +string Kullanici
+    }
+    class BaglantiAyariDeposu {
+        +Oku() BaglantiAyari
+    }
     class MySqlBaglantisi {
         -string _baglantiDizesi
         +Ac() MySqlConnection
@@ -129,6 +138,8 @@ classDiagram
     IModelUretimiDeposu <|.. MySqlModelUretimiDeposu
     IKoliSatisiDeposu <|.. MySqlKoliSatisiDeposu
     MySqlModelUretimiDeposu --> MySqlBaglantisi
+    BaglantiAyariDeposu ..> BaglantiAyari
+    ModelUretimiServisi ..> BaglantiAyariDeposu
     MySqlKoliSatisiDeposu --> MySqlBaglantisi
     MySqlKoliSatisiDeposu --> IModelUretimiDeposu
     ModelUretimiDeposu o-- ModelUretimi

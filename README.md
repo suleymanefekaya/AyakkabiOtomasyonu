@@ -43,8 +43,9 @@ GitHub Projects pano bağlantısı: (eklenecek)
 2. Başlangıç projesi olarak `AyakkabiOtomasyonu` seçili olsun.
 3. Okul dışındaysanız üniversitenin VPN bağlantısını açın.
 4. phpMyAdmin veya MySQL Workbench'te kendi veri tabanınızı seçip `database/01_Kurulum.sql` dosyasını çalıştırın.
-5. F5 ile çalıştırın. Açılan ekrana sunucu, port, veri tabanı, kullanıcı adı ve parolayı girip Bağlan'a basın.
+5. `AyakkabiOtomasyonu` klasöründeki `appsettings.Ornek.json` dosyasını aynı klasöre `appsettings.Local.json` adıyla kopyalayıp sunucu, port, veri tabanı ve kullanıcı adını yazın.
+6. F5 ile çalıştırın. Bilgiler ekrana dolu gelir; parolayı girip Bağlan'a basın.
 
-Bağlantı bilgileri ve parola hiçbir dosyaya yazılmaz, her açılışta elle girilir. Kayıtları veri tabanında görmek için `database/02_Kontrol.sql` kullanılır.
+`appsettings.Local.json` depoya girmez. Dosya yoksa bilgiler ekranda elle girilir. Parola hiçbir dosyaya yazılmaz, her açılışta elle girilir. Kayıtları veri tabanında görmek için `database/02_Kontrol.sql` kullanılır.
 
 Bağlanmadan dene seçeneğinde kayıtlar bellekte tutulur ve program kapanınca silinir.
