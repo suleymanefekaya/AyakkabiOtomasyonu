@@ -62,7 +62,7 @@ namespace AyakkabiOtomasyonu
             foreach (ModelUretimi uretim in _rapor.UretimleriAl())
             {
                 dgvModeller.Rows.Add(uretim.TamAd, uretim.Asorti.Ad, uretim.SayaMalzemesiCift,
-                    uretim.DepodakiKoli + " koli", uretim.SatilanKoli + " koli");
+                    uretim.BanttakiCift + " çift", uretim.DepodakiKoli + " koli", uretim.SatilanKoli + " koli");
             }
 
             dgvSatislar.Rows.Clear();
