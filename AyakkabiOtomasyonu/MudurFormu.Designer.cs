@@ -30,6 +30,7 @@
             colModel = new DataGridViewTextBoxColumn();
             colAsorti = new DataGridViewTextBoxColumn();
             colSaya = new DataGridViewTextBoxColumn();
+            colBantta = new DataGridViewTextBoxColumn();
             colDepoda = new DataGridViewTextBoxColumn();
             colSatilan = new DataGridViewTextBoxColumn();
             lblSatislar = new Label();
@@ -93,7 +94,7 @@
             dgvModeller.AllowUserToDeleteRows = false;
             dgvModeller.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvModeller.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvModeller.Columns.AddRange(new DataGridViewColumn[] { colModel, colAsorti, colSaya, colDepoda, colSatilan });
+            dgvModeller.Columns.AddRange(new DataGridViewColumn[] { colModel, colAsorti, colSaya, colBantta, colDepoda, colSatilan });
             dgvModeller.Location = new Point(23, 165);
             dgvModeller.Name = "dgvModeller";
             dgvModeller.ReadOnly = true;
@@ -112,6 +113,10 @@
             colSaya.HeaderText = "Saya çifti";
             colSaya.Name = "colSaya";
             colSaya.ReadOnly = true;
+            colBantta.FillWeight = 80F;
+            colBantta.HeaderText = "Bantta";
+            colBantta.Name = "colBantta";
+            colBantta.ReadOnly = true;
             colDepoda.FillWeight = 80F;
             colDepoda.HeaderText = "Depoda";
             colDepoda.Name = "colDepoda";
@@ -215,6 +220,7 @@
         private DataGridViewTextBoxColumn colModel;
         private DataGridViewTextBoxColumn colAsorti;
         private DataGridViewTextBoxColumn colSaya;
+        private DataGridViewTextBoxColumn colBantta;
         private DataGridViewTextBoxColumn colDepoda;
         private DataGridViewTextBoxColumn colSatilan;
         private DataGridViewTextBoxColumn colTarih;

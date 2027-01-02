@@ -59,6 +59,7 @@
             {
                 satirlar.Add(uretim.TamAd + " (" + uretim.Asorti.Ad + "): "
                     + uretim.SayaMalzemesiCift + " çift saya, "
+                    + uretim.BanttakiCift + " çift bantta, "
                     + uretim.KapatilanKoli + " koli kapatıldı, "
                     + uretim.DepodakiKoli + " koli depoda");
             }
